@@ -10,26 +10,27 @@
 #
 # Inserito per gestire i content blocks dei processi
 
-Rake::Task["decidim:content_blocks:initialize_default_content_blocks"].clear
+task_name = "decidim:content_blocks:initialize_default_content_blocks"
+Rake::Task[task_name].clear if Rake::Task.task_defined?(task_name)
 
 namespace :decidim do
   namespace :content_blocks do
-    desc "Initializes content blocks using native ActiveRecord for Decidim 0.28"
+    desc "Initializes content blocks using native ActiveRecord for Decidim 0.29"
     task :initialize_default_content_blocks, [:space_id, :override, :custom_blocks, :include_components] => :environment do |_task, args|
-      
+
       space_id = args[:space_id]&.to_i
       override_existing = args[:override].nil? ? true : args[:override] != "false"
       include_components = args[:include_components] == "true"
 
       # Usiamo i manifest corretti emersi dal debug in console
       DEFAULT_BLOCKS = ["hero", "extra_data", "main_data", "related_documents", "metadata"].freeze
-      
+
       allowed_blocks = if args[:custom_blocks].present?
                          args[:custom_blocks].split(";").map(&:strip)
                        else
                          DEFAULT_BLOCKS
                        end
-      
+
       TARGET_SCOPE = "participatory_process_homepage"
 
       puts "=== INIZIO RIGENERAZIONE CONTENT BLOCKS (ActiveRecord Mode) ==="
@@ -67,7 +68,7 @@ namespace :decidim do
         # Inserimento controllato tramite il modello Rails
         allowed_blocks.each_with_index do |block_name, index|
           weight = (index + 1) * 10
-          
+
           begin
             # create! costringe Rails e Decidim a pre-popolare i settings del manifest
             Decidim::ContentBlock.create!(
@@ -77,7 +78,7 @@ namespace :decidim do
               manifest_name: block_name,
               weight: weight,
               published_at: Time.current,
-              settings: {}, 
+              settings: {},
               images: {}
             )
           rescue => e
