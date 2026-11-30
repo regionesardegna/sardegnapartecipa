@@ -1,7 +1,17 @@
 # frozen_string_literal: true
+require "yaml"
 
 # Imposta il livello di verbosità a nil per disabilitare i warning di Ruby
 $VERBOSE = nil
+
+app_yml = File.expand_path("../config/application.yml", __dir__)
+if File.exist?(app_yml)
+  cfg = YAML.safe_load(File.read(app_yml), aliases: true) || {}
+  env_cfg = cfg[ENV["RAILS_ENV"].to_s].is_a?(Hash) ? cfg[ENV["RAILS_ENV"].to_s] : {}
+  disabled = ENV["DISABLE_TESTS"] || env_cfg["DISABLE_TESTS"] || cfg["DISABLE_TESTS"]
+
+  abort("ERRORE: Esecuzione dei test bloccata da config/application.yml.") if disabled.to_s == "true"
+end
 
 RSpec.configure do |config|
   config.color = true
