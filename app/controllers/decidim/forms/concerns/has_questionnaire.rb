@@ -159,6 +159,9 @@ module Decidim
           # This method send confirmation email with answers to user when a questionnaire is answered.
         
 		  def send_confirmation_email
+		    return unless current_user
+		    return unless performed? && response.redirect?
+
 		    component = questionnaire.questionnaire_for.component
 		    return unless component.manifest_name == "surveys"
 
