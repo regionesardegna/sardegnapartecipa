@@ -5,7 +5,7 @@ require "rails_helper"
 module Decidim
   module Spid
     describe CreateOmniauthSpidRegistration do
-      let(:organization) { create(:organization) }
+      let(:organization) { create(:organization, default_locale: :it, available_locales: [:it]) }
       let(:provider) { "spid" }
       let(:fiscal_code) { "TINIT-RSSMRA80A01H501Z" }
       let(:oauth_signature) { OmniauthRegistrationForm.create_signature(provider, fiscal_code) }
@@ -150,6 +150,14 @@ module Decidim
 
           expect(user.extended_data["underage"]).to eq("1")
           expect(user.extended_data["statutory_representative_email"]).to eq("genitore@example.org")
+        end
+
+        it "invia l'email al rappresentante con una dichiarazione booleana positiva" do
+          form_params["underage"] = true
+          mailer_double = double(deliver_later: true)
+          expect(Decidim::ExtraUserFields::StatutoryRepresentativeMailer).to receive(:inform).and_return(mailer_double)
+
+          subject.call
         end
       end
 

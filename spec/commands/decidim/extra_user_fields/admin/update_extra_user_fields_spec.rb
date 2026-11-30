@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Decidim::ExtraUserFields::Admin::UpdateExtraUserFields, type: :command do
-  let(:organization) { create(:organization, host: "partecipa.sardegna.it") }
+  let(:organization) { create(:organization, host: "partecipa.sardegna.it", default_locale: :it, available_locales: [:it]) }
   let(:current_user) { create(:user, :admin, organization: organization) }
   let(:params) do
     {

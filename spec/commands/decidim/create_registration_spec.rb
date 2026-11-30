@@ -10,6 +10,8 @@ RSpec.describe Decidim::CreateRegistration, type: :command do
     create(
       :organization,
       host: "partecipa.sardegna.it",
+      default_locale: :it,
+      available_locales: [:it],
       extra_user_fields: extra_user_fields_config
     )
   end
@@ -134,6 +136,14 @@ RSpec.describe Decidim::CreateRegistration, type: :command do
       end
 
       it "invia l'email al rappresentante legale per utenti minorenni" do
+        mailer_double = double(deliver_later: true)
+        expect(Decidim::ExtraUserFields::StatutoryRepresentativeMailer).to receive(:inform).and_return(mailer_double)
+
+        subject.call
+      end
+
+      it "invia l'email al rappresentante anche con una dichiarazione booleana positiva" do
+        form_params[:underage] = true
         mailer_double = double(deliver_later: true)
         expect(Decidim::ExtraUserFields::StatutoryRepresentativeMailer).to receive(:inform).and_return(mailer_double)
 

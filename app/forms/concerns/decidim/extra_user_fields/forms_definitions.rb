@@ -52,7 +52,7 @@ module Decidim
         )
 
         validates :location, presence: true, if: :location?
-        validates :underage, presence: true, if: :underage?
+        validates :underage, inclusion: { in: [true, false, "1", "0"] }, if: :underage?
         validates :statutory_representative_email,
                   presence: true,
                   "valid_email_2/email": { disposable: true },
@@ -123,7 +123,7 @@ module Decidim
       end
 
       def underage_accepted?
-        underage? && underage == "1"
+        underage? && [true, "1"].include?(underage)
       end
 
 
@@ -145,7 +145,7 @@ module Decidim
       def birth_date_under_limit
         return unless date_of_birth? && underage?
 
-        return if date_of_birth.blank? || underage.blank? || underage_limit.blank?
+        return if date_of_birth.blank? || underage.nil? || underage == "" || underage_limit.blank?
 
         age = calculate_age(date_of_birth)
 
@@ -153,7 +153,8 @@ module Decidim
       end
 
       def calculate_age(date_of_birth)
-        Time.zone.today.year - date_of_birth.year - (Time.zone.today.yday < date_of_birth.yday ? 1 : 0)
+        today = Time.zone.today
+        today.year - date_of_birth.year - (([today.month, today.day] <=> [date_of_birth.month, date_of_birth.day]) == -1 ? 1 : 0)
       end
 
       def validate_age(age)
@@ -162,7 +163,7 @@ module Decidim
       end
 
       def underage_within_limit?(age)
-        (date_of_birth.present? && age < underage_limit && underage_accepted?) || (age > underage_limit && !underage_accepted?)
+        (age < underage_limit && underage_accepted?) || (age >= underage_limit && !underage_accepted?)
       end
 
       def underage_limit

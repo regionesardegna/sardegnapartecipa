@@ -7,6 +7,8 @@ RSpec.describe Decidim::ExtraUserFields::Admin::ExtraUserFieldsForm, type: :form
     create(
       :organization,
       host: "partecipa.sardegna.it",
+      default_locale: :it,
+      available_locales: [:it],
       extra_user_fields: {
         "enabled" => true,
         "country" => { "enabled" => true },

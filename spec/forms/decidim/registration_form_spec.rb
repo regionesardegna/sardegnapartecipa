@@ -10,6 +10,8 @@ RSpec.describe Decidim::RegistrationForm, type: :form do
     create(
       :organization,
       host: "partecipa.sardegna.it",
+      default_locale: :it,
+      available_locales: [:it],
       extra_user_fields: extra_user_fields_config
     )
   end
@@ -87,7 +89,7 @@ RSpec.describe Decidim::RegistrationForm, type: :form do
       end
 
       it "è valido se la stessa email appartiene a un'altra organizzazione (isolamento tenant)" do
-        other_org = create(:organization, host: "altra.sardegna.it")
+        other_org = create(:organization, host: "altra.sardegna.it", default_locale: :it, available_locales: [:it])
         other_subject = described_class.from_params(params).with_context(current_organization: other_org)
         expect(other_subject).to be_valid
       end
@@ -380,6 +382,61 @@ RSpec.describe Decidim::RegistrationForm, type: :form do
         params[:statutory_representative_email] = "genitore@example.org"
         expect(subject).not_to be_valid
         expect(subject.errors[:date_of_birth]).to be_present
+      end
+
+      it "è invalido se un minorenne dichiara di essere maggiorenne" do
+        params[:date_of_birth] = 15.years.ago.to_date.to_s
+        params[:underage] = "0"
+        expect(subject).not_to be_valid
+        expect(subject.errors[:date_of_birth]).to be_present
+      end
+
+      it "è valido per chi ha raggiunto esattamente la soglia e si dichiara maggiorenne" do
+        params[:date_of_birth] = 18.years.ago.to_date.to_s
+        params[:underage] = "0"
+        expect(subject).to be_valid
+      end
+
+      it "è invalido per chi ha raggiunto la soglia e si dichiara minorenne" do
+        params[:date_of_birth] = 18.years.ago.to_date.to_s
+        params[:underage] = "1"
+        params[:statutory_representative_email] = "genitore@example.org"
+        expect(subject).not_to be_valid
+        expect(subject.errors[:date_of_birth]).to be_present
+      end
+
+      it "è invalido se la dichiarazione di minore età è assente" do
+        params[:date_of_birth] = 20.years.ago.to_date.to_s
+        expect(subject).not_to be_valid
+        expect(subject.errors[:underage]).to be_present
+      end
+
+      it "accetta una dichiarazione booleana negativa per un maggiorenne" do
+        params[:date_of_birth] = 20.years.ago.to_date.to_s
+        params[:underage] = false
+        expect(subject).to be_valid
+      end
+
+      it "richiede l'email del rappresentante con una dichiarazione booleana positiva" do
+        params[:date_of_birth] = 15.years.ago.to_date.to_s
+        params[:underage] = true
+        expect(subject).not_to be_valid
+        expect(subject.errors[:statutory_representative_email]).to be_present
+      end
+
+      it "calcola correttamente l'età prima del compleanno dopo un anno bisestile" do
+        allow(Time.zone).to receive(:today).and_return(Date.new(2025, 3, 1))
+        params[:date_of_birth] = "2008-03-02"
+        params[:underage] = "1"
+        params[:statutory_representative_email] = "genitore@example.org"
+        expect(subject).to be_valid
+      end
+
+      it "rifiuta una dichiarazione diversa dai valori previsti" do
+        params[:date_of_birth] = 20.years.ago.to_date.to_s
+        params[:underage] = "altro"
+        expect(subject).not_to be_valid
+        expect(subject.errors[:underage]).to be_present
       end
     end
   end
