@@ -22,6 +22,7 @@ describe Decidim::Surveys::SurveyConfirmationMailer, type: :mailer do
     allow(I18n).to receive(:t).and_return("Traduzione")
     allow(I18n).to receive(:translate).and_return("Traduzione")
 
+    allow(ENV).to receive(:[]).and_call_original
     allow(ENV).to receive(:[]).with('SURVEYS_NOTIFICATION_BCC_ADDRESS').and_return(bcc_address)
     
     # Mocking FileZipper per creare uno zip reale
@@ -91,6 +92,23 @@ describe Decidim::Surveys::SurveyConfirmationMailer, type: :mailer do
           expect(html).to include("Gentile Test,")
           expect(html).to include("in allegato, all'interno dell'archivio .ZIP, il file .PDF contenente le tue risposte alle domande del questionario Questionnaire / Space")
         end
+      end
+    end
+
+    context "con più risposte della stessa sessione" do
+      let(:question_2) { instance_double("Decidim::Forms::Question", body: { "it" => "Domanda 2" }) }
+      let(:answer_1) { instance_double("Decidim::Forms::Answer", body: "Risposta 1", question: question, session_token: "token-123") }
+      let(:answer_2) { instance_double("Decidim::Forms::Answer", body: "Risposta 2", question: question_2, session_token: "token-123") }
+      let(:multiple_answers) { [answer_1, answer_2] }
+
+      it "passa a FormPDF un array con un solo gruppo partecipante" do
+        described_class.confirmation(user, questionnaire, multiple_answers).message
+
+        expect(Decidim::Exporters::FormPDF).to have_received(:new).with(
+          organization,
+          [multiple_answers],
+          Decidim::Forms::UserAnswersSerializer
+        )
       end
     end
   end

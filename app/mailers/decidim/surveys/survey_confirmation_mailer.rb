@@ -43,9 +43,11 @@ module Decidim
 
 	  # FORZATURA DI SICUREZZA PER EVITARE IL CRASH DURANTE IL LOGGING
 	  # Se ActiveJob ha passato un oggetto singolo, lo impacchettiamo in un array per far funzionare FormPDF
-	  safe_answers = answers.respond_to?(:each) ? answers : [answers]
+	  # Raggruppiamo le risposte della singola sessione in un unico elemento partecipante per evitare duplicazioni nel PDF
+	  safe_answers = answers.respond_to?(:each) ? answers.to_a : [answers]
+	  grouped_answers = safe_answers.first.is_a?(Array) ? safe_answers : [safe_answers]
 
-	  export_data = Decidim::Exporters::FormPDF.new(@organization, safe_answers, serializer).export
+	  export_data = Decidim::Exporters::FormPDF.new(@organization, grouped_answers, serializer).export
 	  filename = export_data.filename(export_name)
 	  filename_without_extension = export_data.filename(export_name, extension: false)
 	  attachments["#{filename_without_extension}.zip"] = FileZipper.new(filename, export_data.read).zip

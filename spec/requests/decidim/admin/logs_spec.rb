@@ -5,9 +5,9 @@ require "rails_helper"
 RSpec.describe "Admin logs", type: :request do
   include Devise::Test::IntegrationHelpers
 
-  let(:organization) { create(:organization) }
-  let(:admin) { create(:user, :admin, :confirmed, organization:) }
-  let(:regular_user) { create(:user, :confirmed, name: "Mario Rossi", organization:) }
+  let(:organization) { create(:organization, default_locale: :it, available_locales: [:it]) }
+  let(:admin) { create(:user, :admin, :confirmed, locale: :it, organization:) }
+  let(:regular_user) { create(:user, :confirmed, name: "Mario Rossi", locale: :it, organization:) }
 
   let!(:login_log) do
     Decidim::ActionLogger.log(
