@@ -25,27 +25,26 @@ Rails.application.config.to_prepare do
           email: verified_email,
           organization: organization
         )
+        new_user = @user.new_record?
 
         if @user.persisted?
-          @user.skip_confirmation! if !@user.confirmed? && @user.email == verified_email
+          if !@user.confirmed? && @user.email == verified_email
+            @user.skip_confirmation!
+            @user.after_confirmation
+          end
         else
           # Genera una password temporanea e attiva il flag omniauth_signup
           generated_password = "A1!#{SecureRandom.hex(16)}"
 
           @user.email = (verified_email || form.email)
-          @user.name = form.name
+          @user.name = form.name.gsub(Decidim::CreateOmniauthRegistration::REGEXP_SANITIZER, "")
           @user.nickname = form.normalized_nickname
           @user.newsletter_notifications_at = nil
           @user.password = generated_password
           @user.password_confirmation = generated_password
           @user.omniauth_signup = true
 
-          if form.avatar_url.present?
-            url = URI.parse(form.avatar_url)
-            filename = File.basename(url.path)
-            file = url.open
-            @user.avatar.attach(io: file, filename: filename)
-          end
+          attach_avatar(form.avatar_url) if form.avatar_url.present?
 
           @user.skip_confirmation! if verified_email
         end
@@ -60,6 +59,7 @@ Rails.application.config.to_prepare do
 
         @user.tos_agreement = "1"
         @user.save!
+        @user.after_confirmation if verified_email && new_user
       end
     end
   rescue NameError => e
@@ -76,26 +76,25 @@ Rails.application.config.to_prepare do
           email: verified_email,
           organization: organization
         )
+        new_user = @user.new_record?
 
         if @user.persisted?
-          @user.skip_confirmation! if !@user.confirmed? && @user.email == verified_email
+          if !@user.confirmed? && @user.email == verified_email
+            @user.skip_confirmation!
+            @user.after_confirmation
+          end
         else
           generated_password = "A1!#{SecureRandom.hex(16)}"
 
           @user.email = (verified_email || form.email)
-          @user.name = form.name
+          @user.name = form.name.gsub(Decidim::CreateOmniauthRegistration::REGEXP_SANITIZER, "")
           @user.nickname = form.normalized_nickname
           @user.newsletter_notifications_at = nil
           @user.password = generated_password
           @user.password_confirmation = generated_password
           @user.omniauth_signup = true
 
-          if form.avatar_url.present?
-            url = URI.parse(form.avatar_url)
-            filename = File.basename(url.path)
-            file = url.open
-            @user.avatar.attach(io: file, filename: filename)
-          end
+          attach_avatar(form.avatar_url) if form.avatar_url.present?
 
           @user.skip_confirmation! if verified_email
         end
@@ -103,6 +102,7 @@ Rails.application.config.to_prepare do
         @user.tos_agreement = "1"
         @user.extended_data = extended_data if respond_to?(:extended_data, true)
         @user.save!
+        @user.after_confirmation if verified_email && new_user
       end
     end
   rescue NameError
