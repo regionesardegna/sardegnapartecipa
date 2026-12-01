@@ -16,13 +16,7 @@ module Decidim
       def create_or_find_user
         # Password temporanea conforme: contiene almeno una lettera maiuscola, un numero e un simbolo speciale ("A1!")
         # per superare i controlli stringenti di PasswordValidator / devise-security.
-        Rails.logger.debug "======================================================="
-		Rails.logger.debug "INIZIO CREATE OR FIND USER============================="
-		Rails.logger.debug "======================================================="
-		generated_password = "A1!#{SecureRandom.hex(16)}"
-        
-
-	    Rails.logger.debug "============== generated_password=#{generated_password}"
+        generated_password = "A1!#{SecureRandom.hex(16)}"
 		
         @user = User.find_or_initialize_by(
           email: verified_email,
@@ -59,15 +53,7 @@ module Decidim
 
         @user.tos_agreement = "1"
         @user.save! && persisted && !@user.must_log_with_spid? && Decidim::Spid::SpidJob.perform_later(@user)
-		Rails.logger.debug "======================================================="
-		Rails.logger.debug "FINE CREATE OR FIND USER==============================="
-		Rails.logger.debug "======================================================="
-	  
-	  rescue StandardError => e
-		Rails.logger.debug "💥 [ECCEZIONE IN CREATE_OR_FIND_USER]: #{e.class} - #{e.message}"
-		Rails.logger.debug "📜 STACKTRACE:\n#{e.backtrace.first(15).join("\n")}"
-		raise e # Rilancia l'eccezione per far scattare la transazione SQL (ROLLBACK) e il rescue nel metodo call
-	  end
+      end
 
       def extended_data
         (@user&.extended_data || {}).merge(

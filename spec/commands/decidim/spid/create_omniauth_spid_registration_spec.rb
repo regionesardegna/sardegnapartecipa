@@ -76,6 +76,21 @@ module Decidim
           expect(user.extended_data["personal_name"]).to eq("Mario")
           expect(user.extended_data["surname"]).to eq("Rossi")
         end
+
+        it "conferma il nuovo utente senza richiamare il callback after_confirmation" do
+          expect_any_instance_of(Decidim::User).not_to receive(:after_confirmation)
+
+          expect { subject.call }.to broadcast(:ok)
+          expect(organization.users.find_by!(email: email)).to be_confirmed
+        end
+
+        it "propaga l'errore se il download dell'avatar fallisce" do
+          allow(form).to receive(:avatar_url).and_return("https://example.org/avatar.png")
+          allow(URI).to receive(:open).and_raise(Errno::ECONNREFUSED)
+
+          expect { subject.call }.to raise_error(Errno::ECONNREFUSED)
+          expect(organization.users.find_by(email: email)).to be_nil
+        end
       end
 
       describe "registrazione tramite CIE e CNS (senza verified_email dal gateway)" do

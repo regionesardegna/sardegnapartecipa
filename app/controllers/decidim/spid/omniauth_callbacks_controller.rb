@@ -46,19 +46,12 @@ module Decidim
       end
 
       def create
-      Rails.logger.error "======================================================="
-      Rails.logger.error ">>> [SPID CONTROLLER OVERRIDE] INIZIO ESECUZIONE CREATE"
-      Rails.logger.error "======================================================="
-
       form_params = user_params_from_oauth_hash || params.require(:user).permit!
       form_params.merge!(params.require(:user).permit!) if params.dig(:user).present?
       origin = Base64.strict_decode64(session[:"#{session_prefix}"]["origin"]) rescue ''
 
       invitation_token = invitation_token(origin)
       verified_e = verified_email
-
-      Rails.logger.error ">>> [SPID CONTROLLER] Verified Email: #{verified_e.inspect}"
-      Rails.logger.error ">>> [SPID CONTROLLER] Invitation Token: #{invitation_token.inspect}"
 
       # Nel caso in cui venga presentata la form di integrazione dati
       invited_user = nil
@@ -78,24 +71,10 @@ module Decidim
         verified_e ||= form_params.dig(:email)
       end
 
-      # Stato del Form prima di invocare il comando
-      Rails.logger.error ">>> [SPID CONTROLLER] Form Provider: #{@form.provider}"
-      Rails.logger.error ">>> [SPID CONTROLLER] Form UID: #{@form.uid}"
-      Rails.logger.error ">>> [SPID CONTROLLER] Form Email: #{@form.email}"
-      Rails.logger.error ">>> [SPID CONTROLLER] Form Nickname: #{@form.nickname}"
-      Rails.logger.error ">>> [SPID CONTROLLER] Form Name: #{@form.name}"
-      Rails.logger.error ">>> [SPID CONTROLLER] FORM VALIDO?: #{@form.valid?}"
-
-      if @form.invalid?
-        Rails.logger.error "❌ [SPID CONTROLLER] ERRORI DI VALIDAZIONE FORM:"
-        @form.errors.full_messages.each { |msg| Rails.logger.error "   - #{msg}" }
-      end
-
       # Controllo esistenza account con la stessa email SPID
       if invited_user.present? && form_params.dig(:raw_data, :info, :email).present? && invited_user.email != form_params.dig(:raw_data, :info, :email) &&
         current_organization.users.where(email: form_params.dig(:raw_data, :info, :email)).where.not(id: invited_user.id).present?
         
-        Rails.logger.error "⚠️ [SPID CONTROLLER] Email SPID già usata da un altro account esistente."
         set_flash_message :alert, :failure, kind: "SPID", reason: t("decidim.devise.omniauth_registrations.create.email_already_exists")
         return redirect_to after_omniauth_failure_path_for(resource_name)
       end
@@ -106,23 +85,16 @@ module Decidim
         uid: @form.uid
       )
 
-      Rails.logger.error ">>> [SPID CONTROLLER] Existing Identity ID: #{existing_identity&.id || 'Nessuna'}"
-      Rails.logger.error ">>> [SPID CONTROLLER] Invocazione CreateOmniauthSpidRegistration.call..."
-
       CreateOmniauthSpidRegistration.call(@form, verified_e) do
         on(:ok) do |user|
-          Rails.logger.error "✅ [SPID CONTROLLER] EVENTO :ok RICEVUTO - User ID: #{user.id}, Email: #{user.email}"
-
           # Se l'identità SPID è già utilizzata da un altro account
           if invited_user.present? && invited_user.email != user.email
-            Rails.logger.error "⚠️ [SPID CONTROLLER] Identity usata da un altro utente durante l'invito."
             set_flash_message :alert, :failure, kind: "SPID", reason: t("decidim.devise.omniauth_registrations.create.email_already_exists")
             return redirect_to after_omniauth_failure_path_for(resource_name)
           end
 
           # Gestione invito
           if invitation_token.present? && invited_user.present? && invited_user.email == user.email
-            Rails.logger.error ">>> [SPID CONTROLLER] Accettazione invito per l'utente ID #{user.id}..."
             user = resource_class.find_by_invitation_token(invitation_token, true)
             
             # Password temporanea complessa per superare eventuali PasswordValidator
@@ -134,7 +106,6 @@ module Decidim
           end
 
           if user.active_for_authentication?
-            Rails.logger.error ">>> [SPID CONTROLLER] Utente attivo per autenticazione. Effetto login..."
             if existing_identity
               Decidim::ActionLogger.log(:login, user, existing_identity, {})
             else
@@ -144,7 +115,6 @@ module Decidim
             sign_in_and_redirect user, verified_email: verified_e, event: :authentication
             set_flash_message :notice, :success, kind: "SPID"
           else
-            Rails.logger.error "⚠️ [SPID CONTROLLER] Utente NON attivo per autenticazione (non confermato?)."
             expire_data_after_sign_in!
             user.resend_confirmation_instructions unless user.confirmed? || user.previously_new_record?
             redirect_to decidim.root_path
@@ -153,14 +123,11 @@ module Decidim
         end
 
         on(:invalid) do
-          Rails.logger.error "❌ [SPID CONTROLLER] EVENTO :invalid RICEVUTO - Rendering della vista :new"
           set_flash_message :notice, :success, kind: "SPID"
           render :new
         end
 
         on(:error) do |user|
-          err_msg = user.respond_to?(:errors) ? user.errors.full_messages.join(", ") : user.to_s
-          Rails.logger.error "💥 [SPID CONTROLLER] EVENTO :error RICEVUTO - Errori: #{err_msg}"
           set_flash_message :alert, :failure, kind: "SPID", reason: user.errors.full_messages.try(:first)
           render :new
         end

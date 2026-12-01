@@ -67,6 +67,23 @@ RSpec.describe Decidim::SpidCie::Response do
       expect(response.format_issuers).to be(true)
     end
 
+    context "con entrambi i formati entity" do
+      let(:response_format) { "urn:oasis:names:tc:SAML:2.0:nameid-format:entity" }
+      let(:assertion_format) { response_format }
+
+      it "accetta la risposta" do
+        expect(response.format_issuers).to be(true)
+      end
+    end
+
+    context "con un formato response non conforme" do
+      let(:response_format) { "non valido" }
+
+      it "rifiuta la risposta" do
+        expect(response.format_issuers).to be(false)
+      end
+    end
+
     context "con un formato assertion non conforme" do
       let(:assertion_format) { "non valido" }
 
@@ -77,11 +94,13 @@ RSpec.describe Decidim::SpidCie::Response do
   end
 
   describe "formato del NameID" do
+    let(:name_id) { "identificativo" }
+    let(:qualifier) { "provider" }
     let(:values) do
       {
-        "/p:Response/a:Assertion//a:NameID/text()" => "identificativo",
+        "/p:Response/a:Assertion//a:NameID/text()" => name_id,
         "/p:Response/a:Assertion//a:NameID/@Format" => format,
-        "/p:Response/a:Assertion//a:NameID/@NameQualifier" => "provider"
+        "/p:Response/a:Assertion//a:NameID/@NameQualifier" => qualifier
       }
     end
 
@@ -97,6 +116,24 @@ RSpec.describe Decidim::SpidCie::Response do
 
     context "con formato non previsto" do
       let(:format) { "non valido" }
+
+      it "rifiuta il NameID" do
+        expect(response.assertion_name_id).to be(false)
+      end
+    end
+
+    context "con identificativo vuoto" do
+      let(:format) { "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified" }
+      let(:name_id) { "  " }
+
+      it "rifiuta il NameID" do
+        expect(response.assertion_name_id).to be(false)
+      end
+    end
+
+    context "senza NameQualifier" do
+      let(:format) { "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified" }
+      let(:qualifier) { nil }
 
       it "rifiuta il NameID" do
         expect(response.assertion_name_id).to be(false)
