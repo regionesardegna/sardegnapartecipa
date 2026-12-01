@@ -49,6 +49,21 @@ describe Decidim::Forms::Concerns::HasQuestionnaire do
     allow(Decidim::Surveys::ConfirmationDeliveryJob).to receive(:perform_now)
   end
 
+  describe "#answer" do
+    it "passa al comando il modulo e il questionario secondo l'interfaccia 0.29" do
+      questionnaire_form = double("modulo questionario")
+      form_factory = double("fabbrica modulo")
+      allow(controller_instance).to receive(:enforce_permission_to_answer_questionnaire)
+      allow(controller_instance).to receive(:form).with(Decidim::Forms::QuestionnaireForm).and_return(form_factory)
+      allow(controller_instance).to receive(:params).and_return({})
+      allow(controller_instance).to receive(:ip_hash).and_return("ip")
+      allow(form_factory).to receive(:from_params).and_return(questionnaire_form)
+      expect(Decidim::Forms::AnswerQuestionnaire).to receive(:call).with(questionnaire_form, questionnaire)
+
+      controller_instance.answer
+    end
+  end
+
   describe "#send_confirmation_email" do
     context "quando l'utente è autenticato e il salvataggio ha avuto successo (redirect)" do
       it "invoca ConfirmationDeliveryJob.perform_now una sola volta" do

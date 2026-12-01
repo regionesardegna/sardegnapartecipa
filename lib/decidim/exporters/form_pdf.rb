@@ -19,10 +19,14 @@ module Decidim
     #
     class FormPDF < PDF
       # i18n-tasks-use t('decidim.admin.exports.formats.FormPDF')
-      def initialize(organization, answers, serializer)
-        super(answers, serializer)
-        @organization=organization
-      end    
+      def initialize(answers_or_organization, serializer_or_answers, serializer = nil)
+        if serializer
+          @organization = answers_or_organization
+          super(serializer_or_answers, serializer)
+        else
+          super(answers_or_organization, serializer_or_answers)
+        end
+      end
       
       def controller
         @controller ||= FormPDFControllerHelper.new
