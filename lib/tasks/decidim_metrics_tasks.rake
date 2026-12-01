@@ -10,6 +10,11 @@
 #
 # Modificato per eseguire il task metrics immediatamente ed evitare che venga inserito in coda
 
+%w[all one rebuild list].each do |name|
+  task_name = "decidim:metrics:#{name}"
+  Rake::Task[task_name].clear_actions if Rake::Task.task_defined?(task_name)
+end
+
 namespace :decidim do
   namespace :metrics do
     # All ------

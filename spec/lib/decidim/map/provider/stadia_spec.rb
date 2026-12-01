@@ -6,7 +6,7 @@ require "webmock/rspec"
 WebMock.disable_net_connect!(allow_localhost: true)
 
 RSpec.describe "Stadia Maps provider" do
-  let(:organization) { create(:organization) }
+  let(:organization) { create(:organization, default_locale: :it, available_locales: [:it]) }
   let(:api_key) { "test-stadia-api-key" }
   let(:base_config) { { api_key: api_key } }
 
