@@ -26,11 +26,28 @@ namespace :delayed_job do
         # Controlla se il processo associato al PID esiste davvero
         begin
           Process.getpgid(pid)
-          process_running = true
-          puts "[#{Time.current}] delayed_job è attivo (PID: #{pid})."
+          begin
+            command = File.binread("/proc/#{pid}/cmdline").split("\0").first.to_s
+          rescue Errno::ENOENT
+            Process.getpgid(pid)
+            command = ""
+          end
+          if command == "delayed_job"
+            process_running = true
+            puts "[#{Time.current}] delayed_job è attivo (PID: #{pid})."
+          elsif command.empty?
+            puts "[#{Time.current}] Impossibile verificare il processo #{pid}; nessun riavvio per sicurezza."
+            process_running = true
+          else
+            puts "[#{Time.current}] Il PID #{pid} appartiene a un altro processo. Pulisco..."
+            File.delete(pid_file)
+          end
         rescue Errno::ESRCH
           puts "[#{Time.current}] File PID trovato, ma il processo #{pid} è morto. Pulisco..."
           File.delete(pid_file)
+        rescue Errno::EACCES, Errno::EPERM
+          puts "[#{Time.current}] Impossibile verificare il processo #{pid}; nessun riavvio per sicurezza."
+          process_running = true
         end
       end
     end
@@ -73,9 +90,7 @@ namespace :delayed_job do
       puts "[#{Time.current}] delayed_job risulta DOWN. Tentativo di avvio..."
       
       # Eseguiamo il bin/delayed_job in background
-	  system("RAILS_ENV=#{Rails.env} DISABLE_SPRING=1 bundle exec #{script_path} start")
-      
-      if $?.success?
+   if system("RAILS_ENV=#{Rails.env} DISABLE_SPRING=1 bundle exec #{script_path} start")
         puts "[#{Time.current}] Comando di avvio impartito con successo."
       else
         puts "[#{Time.current}] Errore durante l'esecuzione del comando di avvio."

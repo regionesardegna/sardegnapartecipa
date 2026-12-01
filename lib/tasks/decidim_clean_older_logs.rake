@@ -26,7 +26,7 @@ namespace :decidim do
      
 	 Dir.glob("#{Rails.root}/log/*.log.*").reject { |file| file.end_with?('.gz') }.
 
-     select{|f| File.mtime(f) < (Time.now - (60*60*24*2)) }. # older than 1 day
+     select{|f| File.mtime(f) < (Time.now - (60*60*24)) }. # older than 1 day
       each { |f| 
         Rails.logger.info "-- Cleanup logs -- Compressing #{f}"
         compress_file f
