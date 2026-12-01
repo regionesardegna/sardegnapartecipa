@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe PasswordValidator, type: :validator do
   let(:validator) { described_class.new(attributes: [:password]) }
-  let(:organization) { create(:organization, host: "partecipa.sardegna.it") }
+  let(:organization) { create(:organization, host: "partecipa.sardegna.it", default_locale: :it, available_locales: [:it]) }
   let(:user) do
     build(
       :user,
@@ -114,6 +114,28 @@ RSpec.describe PasswordValidator, type: :validator do
   end
 
   describe "controlli di sicurezza contestuali sull'utente e dominio" do
+    it "confronta il dominio email senza distinguere maiuscole e minuscole" do
+      expect(validate_password("EXAMPLE_ABC1?a")).to be(false)
+      expect(user.errors[:password]).to include(I18n.t("password_validator.email_included_in_password"))
+    end
+
+    it "confronta l'host senza distinguere maiuscole e minuscole" do
+      expect(validate_password("SARDEGNA_ABC1?a")).to be(false)
+      expect(user.errors[:password]).to include(I18n.t("password_validator.domain_included_in_password"))
+    end
+
+    it "ignora le parti del dominio più corte della soglia configurata" do
+      stub_const("PasswordValidator::IGNORE_SIMILARITY_SHORTER_THAN", 8)
+      user.email = "utente@breve.org"
+      expect(validate_password("BREVE_ABCDEF1?a")).to be(true)
+    end
+
+    it "usa il messaggio alternativo se manca una traduzione" do
+      allow(I18n).to receive(:t!).with("password_validator.no_symbols").and_raise(I18n::MissingTranslationData.new(:it, "password_validator.no_symbols"))
+      expect(validate_password("ABCDEFGHIL1234a")).to be(false)
+      expect(user.errors[:password]).to include(I18n.t("password_validator.fallback"))
+    end
+
     it "è invalida se include il nome dell'utente" do
       expect(validate_password("Mario_ABCDEF1?a")).to be(false)
       expect(user.errors[:password]).to include(I18n.t("password_validator.name_included_in_password"))
