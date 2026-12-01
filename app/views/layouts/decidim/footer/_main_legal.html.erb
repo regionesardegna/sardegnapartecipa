@@ -11,9 +11,11 @@
 %>
 
 <ul class="flex flex-col md:flex-row gap-10 text-sm text-white [&_a]:underline">
-  <%= cell("decidim/footer_pages", :pages) %>
   <li>
-    <a href="#" data-dialog-open="dc-modal"><%= t("layouts.decidim.footer.data_consent_settings") %></a>
+    <%= link_to t("layouts.decidim.footer.terms_of_service"), decidim.page_path("terms-of-service") %>
+  </li>
+  <li>
+    <a href="#" role="button" data-dialog-open="dc-modal"><%= t("layouts.decidim.footer.data_consent_settings") %></a>
   </li>
   <li>
     <a href="https://form.agid.gov.it/view/0591d330-93b2-11f0-a525-e99ddc750c76" title="<%= t("layouts.decidim.footer.main_legal.accessibility_declaration") %>" target="_blank"><%= t("layouts.decidim.footer.main_legal.accessibility_declaration") %></a>
