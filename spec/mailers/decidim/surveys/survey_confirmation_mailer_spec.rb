@@ -51,6 +51,23 @@ describe Decidim::Surveys::SurveyConfirmationMailer, type: :mailer do
   describe "confirmation" do
     let(:mail) { described_class.confirmation(user, questionnaire, answers) }
 
+    context "con il nome dell'organizzazione traducibile" do
+      let(:organization) do
+        build(:organization, name: { "it" => "Sardegna", "en" => "Sardinia" }, available_locales: ["it", "en"], default_locale: "it")
+      end
+
+      before do
+        allow(I18n).to receive(:t).and_call_original
+        allow(I18n).to receive(:translate).and_call_original
+      end
+
+      it "mostra il nome tradotto nell'email" do
+        I18n.with_locale(:it) do
+          expect(mail.html_part.body.decoded).to include("Sardegna")
+        end
+      end
+    end
+
     it "invia l'email all'utente con l'indirizzo BCC configurato" do
       expect(mail.to).to eq([user.email])
       expect(mail.bcc).to eq([bcc_address])
