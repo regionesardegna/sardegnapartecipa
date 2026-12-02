@@ -60,9 +60,9 @@ module Decidim
         validate :birth_date_under_limit
 		
         validates :personal_name, presence: true, if: :personal_name?
-        validates_format_of :personal_name, :with => /\A[a-zA-Z' ]+\z/, if: :personal_name?
+        validates_format_of :personal_name, :with => /\A[\p{L}\p{M}'’ -]+\z/, if: :personal_name?
         validates :surname, presence: true, if: :surname?
-        validates_format_of :surname, :with => /\A[a-zA-Z' ]+\z/, if: :surname?
+        validates_format_of :surname, :with => /\A[\p{L}\p{M}'’ -]+\z/, if: :surname?
         
         # EndBlock
       end

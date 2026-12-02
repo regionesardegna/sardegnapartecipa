@@ -21,7 +21,7 @@ module Decidim
 
       def create
         super do |user|
-		  Decidim::ActionLogger.log(:login, user, user, 1)
+		  Decidim::ActionLogger.log(:login, user, user, nil)
 		  if user.admin?
             # Check that the admin password passes the validation and clear the
             # `password_updated_at` field when the password is weak to force a
@@ -40,7 +40,7 @@ module Decidim
 
       def destroy
         current_user.invalidate_all_sessions!
-		Decidim::ActionLogger.log(:logout, current_user,  current_user, 1)
+		Decidim::ActionLogger.log(:logout, current_user,  current_user, nil)
         if params[:translation_suffix].present?
           super { set_flash_message! :notice, params[:translation_suffix], { scope: "decidim.devise.sessions" } }
         else

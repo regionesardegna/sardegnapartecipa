@@ -107,10 +107,10 @@ module Decidim
 
           if user.active_for_authentication?
             if existing_identity
-              Decidim::ActionLogger.log(:login, user, existing_identity, {})
+              Decidim::ActionLogger.log(:login, user, existing_identity, nil)
             else
               i = user.identities.find_by(uid: session["#{session['tenant-spid-name']}-uid"]) rescue nil
-              Decidim::ActionLogger.log(:registration, user, i, {}) if i
+              Decidim::ActionLogger.log(:registration, user, i, nil) if i
             end
             sign_in_and_redirect user, verified_email: verified_e, event: :authentication
             set_flash_message :notice, :success, kind: "SPID"

@@ -8,7 +8,6 @@
 # You should have received a copy of the GNU Affero General Public License along with this program. If not, see <https://www.gnu.org/licenses/>
 #
 # Viene forzato in fase di registrazione l'utente a conservare l'email proveniente da SPID, nel caso di email presente o presente tra i parametri (caso di validazione errata che va gestito)
-# Aggiunto campo per la gestione omniauth in caso di errori di validazioni
 
 
 Deface::Override.new(
@@ -46,7 +45,6 @@ is_email_readonly = !is_cie && form_email.present?
   <%= f.email_field :email, value: form_email %>
 <% end %>
 
-<%= f.hidden_field :raw_data %>
 '
 end
 

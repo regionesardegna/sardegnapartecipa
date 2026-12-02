@@ -45,7 +45,7 @@ RSpec.describe "decidim/devise/omniauth_registrations/new", type: :view do
         "extra" => { "raw_info" => { "issuer" => "https://posteid.poste.it" } }
       }
 
-      form = Decidim::OmniauthRegistrationForm.new(email: "utente.spid@example.com")
+      form = Decidim::OmniauthRegistrationForm.new(email: "utente.spid@example.com", raw_data: { "test" => "valore" })
       assign(:form, form)
     end
 
@@ -58,6 +58,19 @@ RSpec.describe "decidim/devise/omniauth_registrations/new", type: :view do
       # Verifichiamo la presenza del campo hidden cercando il suo attributo name
       expect(rendered).to include('name="user[raw_data]"')
     end
+
+    it "verifica i campi email e raw_data risultanti dagli override" do
+      render
+      html = Nokogiri::HTML.fragment(rendered)
+      email = html.css('input[name="user[email]"]')
+      raw_data = html.css('input[type="hidden"][name="user[raw_data]"]')
+
+      expect(email.size).to eq(1)
+      expect(email.first["readonly"]).not_to be_nil
+      expect(email.first["onfocus"]).to eq("this.blur();")
+      expect(raw_data.size).to eq(1)
+      expect(raw_data.first["value"]).to include("valore")
+    end
   end
 
   context "quando l'utente si autentica con CIE" do
@@ -68,7 +81,7 @@ RSpec.describe "decidim/devise/omniauth_registrations/new", type: :view do
         "extra" => { "raw_info" => { "issuer" => "https://idserver.servizicid.interno.gov.it" } }
       }
 
-      form = Decidim::OmniauthRegistrationForm.new(email: "utente.cie@example.com")
+      form = Decidim::OmniauthRegistrationForm.new(email: "utente.cie@example.com", raw_data: { "test" => "valore" })
       assign(:form, form)
     end
 
@@ -78,6 +91,19 @@ RSpec.describe "decidim/devise/omniauth_registrations/new", type: :view do
       expect(rendered).to include('value="utente.cie@example.com"')
       expect(rendered).not_to include('readonly="readonly"')
       expect(rendered).not_to include('this.blur();')
+    end
+
+    it "verifica i campi email e raw_data risultanti dagli override" do
+      render
+      html = Nokogiri::HTML.fragment(rendered)
+      email = html.css('input[name="user[email]"]')
+      raw_data = html.css('input[type="hidden"][name="user[raw_data]"]')
+
+      expect(email.size).to eq(1)
+      expect(email.first["readonly"]).to be_nil
+      expect(email.first["onfocus"]).to be_nil
+      expect(raw_data.size).to eq(1)
+      expect(raw_data.first["value"]).to include("valore")
     end
   end
   

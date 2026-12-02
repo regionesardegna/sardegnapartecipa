@@ -208,16 +208,15 @@ RSpec.describe Decidim::RegistrationForm, type: :form do
       end
     end
 
-    context "validazioni di formato (/\\A[a-zA-Z' ]+\\z/)" do
+    context "validazioni di formato" do
       [:personal_name, :surname].each do |field|
-        ["Niccolò", "Anna-Maria", "D’Angelo"].each do |value|
-          it "rifiuta #{value} nel campo #{field}" do
+        ["Niccolò", "Anna-Maria", "D’Angelo", "Jose\u0301"].each do |value|
+          it "accetta #{value} nel campo #{field}" do
             params[:personal_name] = "Mario"
             params[:surname] = "Rossi"
             params[field] = value
 
-            expect(subject).not_to be_valid
-            expect(subject.errors[field]).to include(I18n.t("errors.messages.invalid"))
+            expect(subject).to be_valid
           end
         end
       end

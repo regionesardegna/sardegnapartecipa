@@ -37,5 +37,32 @@ RSpec.describe Decidim::Spid::OmniauthCallbacksController do
       expect(registration_form).not_to receive(:invalid?)
       controller.create
     end
+
+    context "quando l'utente è attivo" do
+      let(:user) { double("utente", active_for_authentication?: true) }
+      let(:identity) { double("identità") }
+
+      before do
+        allow(dispatcher).to receive(:on) { |event, &block| block.call(user) if event == :ok }
+        allow(dispatcher).to receive(:sign_in_and_redirect)
+        allow(dispatcher).to receive(:set_flash_message)
+      end
+
+      it "registra l'accesso senza versione per un'identità esistente" do
+        allow(Decidim::Identity).to receive(:find_by).and_return(identity)
+        expect(Decidim::ActionLogger).to receive(:log).with(:login, user, identity, nil)
+
+        controller.create
+      end
+
+      it "registra la nuova identità senza versione" do
+        allow(controller).to receive(:session).and_return("tenant-spid-name" => "spid", "spid-uid" => "codice")
+        allow(user).to receive(:identities).and_return(double("identità", find_by: identity))
+        allow(dispatcher).to receive(:session).and_return("tenant-spid-name" => "spid", "spid-uid" => "codice")
+        expect(Decidim::ActionLogger).to receive(:log).with(:registration, user, identity, nil)
+
+        controller.create
+      end
+    end
   end
 end

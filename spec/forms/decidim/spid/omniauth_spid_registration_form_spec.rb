@@ -11,7 +11,7 @@ module Decidim
         )
       end
 
-      let(:organization) { create(:organization, extra_user_fields: extra_user_fields_config) }
+      let(:organization) { create(:organization, available_locales: ["it"], default_locale: "it", extra_user_fields: extra_user_fields_config) }
       let(:extra_user_fields_config) do
         {
           "enabled" => true,
@@ -79,6 +79,12 @@ module Decidim
       end
 
       describe "campi aggiuntivi personal_name e surname di Sardegna Partecipa" do
+        it "accetta accenti, trattini e apostrofi tipografici" do
+          params["personal_name"] = "Niccolò-Andrea"
+          params["surname"] = "D’Angelo"
+          expect(subject).to be_valid
+        end
+
         context "quando personal_name contiene caratteri non consentiti (numeri o simboli)" do
           it "è invalido con numeri" do
             params["personal_name"] = "Mario123"
