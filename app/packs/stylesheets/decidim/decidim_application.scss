@@ -95,8 +95,9 @@ $color-removal: #ffeef0 !default;
 
 /* 1. Mantiene la striscia blu estesa da un bordo all'altro dello schermo */
 .masthead-container {
-  background-color: var(--primary); /* Spostiamo il blu qui per farlo andare full-width */
-  width: 100%;
+  // RIPETUTE NEL BLOCCO .masthead-container SUCCESSIVO CON !important
+  // background-color: var(--primary);
+  // width: 100%;
 }
 
 /* 2. Forza il contenuto interno a rientrare e allinearsi al layout di Decidim */
@@ -308,7 +309,8 @@ $color-removal: #ffeef0 !default;
 
   @media print, screen and (min-width: 50em) {
     .main-bar__logo { 
-	   grid-column: auto !important;
+	   // RIPETUTA NEL BLOCCO A PARTIRE DA 40EM
+	   // grid-column: auto !important;
 	   img {
 			max-width: 200% !important;
 			max-height: 85px;
@@ -714,23 +716,22 @@ $color-removal: #ffeef0 !default;
   }
 }
 
-@supports (color: rgb(0 0 0 / 0)) {
-  .mini-footer {
-    background-color: rgb(var(--primary-rgb)) !important;
-  }
-}
-
-@supports (color: rgb(0 0 0 / 0)) {
-  .mini-footer {
-    background-color: rgb(var(--primary-rgb)) !important;
-  }
-}
-
-@supports (color: rgb(0 0 0 / 0)) {
-  .mini-footer {
-    background-color: rgb(var(--primary-rgb)) !important;
-  }
-}
+// RIPETIZIONI IDENTICHE DEL BLOCCO .mini-footer PRECEDENTE
+// @supports (color: rgb(0 0 0 / 0)) {
+//   .mini-footer {
+//     background-color: rgb(var(--primary-rgb)) !important;
+//   }
+// }
+// @supports (color: rgb(0 0 0 / 0)) {
+//   .mini-footer {
+//     background-color: rgb(var(--primary-rgb)) !important;
+//   }
+// }
+// @supports (color: rgb(0 0 0 / 0)) {
+//   .mini-footer {
+//     background-color: rgb(var(--primary-rgb)) !important;
+//   }
+// }
 
 /* 1. Sostituiamo il flex con una griglia simmetrica a 3 colonne */
 .mini-footer__content {
@@ -743,25 +744,28 @@ $color-removal: #ffeef0 !default;
 
 /* 2. Allineamento della colonna di sinistra */
 .footer-column-left {
-  grid-column: 1;
+  // RIPETUTA NEL BLOCCO SUCCESSIVO CON !important
+  // grid-column: 1;
   justify-self: start;           /* Incollata al bordo sinistro */
 }
 
 /* 3. Allineamento della colonna centrale */
 .footer-column-center {
-  grid-column: 2;
+  // RIPETUTA NEL BLOCCO SUCCESSIVO CON !important
+  // grid-column: 2;
   justify-self: center;          /* Centrata geometricamente rispetto allo schermo */
-  text-align: center;            /* Centra il testo all'interno del suo div */
+  // text-align: center;         /* RIPETUTA NEL BLOCCO SUCCESSIVO CON !important */
 }
 
 /* 4. Allineamento della colonna di destra (Mantiene la tua struttura perfetta) */
 .footer-column-right {
-  grid-column: 3;
+  // RIPETUTE NEL BLOCCO SUCCESSIVO CON !important
+  // grid-column: 3;
   justify-self: end;             /* Incollata al bordo destro */
-  display: flex;
-  flex-direction: column;   
-  align-items: flex-end;    
-  gap: 0.5rem;              
+  // display: flex;
+  // flex-direction: column;
+  // align-items: flex-end;
+  // gap: 0.5rem;
 }
 
 /* 5. Il tuo stile originale per il logo */
@@ -779,12 +783,13 @@ $color-removal: #ffeef0 !default;
     }
 }
 
-@media (min-width: 40em) {
-    .logo_partecipa {
-      padding-top: 25px;
-      height: auto !important;
-    }
-}
+// RIPETIZIONE IDENTICA DEL BLOCCO .logo_partecipa PRECEDENTE
+// @media (min-width: 40em) {
+//     .logo_partecipa {
+//       padding-top: 25px;
+//       height: auto !important;
+//     }
+// }
 
 @media (min-width: 40em) {
 	#back-to-top {
@@ -1044,10 +1049,11 @@ $color-removal: #ffeef0 !default;
   }
   
   .menu-bar__secondary-dropdown__menu {
-    padding-left: 2rem;
-    padding-right: 2rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
+    // PADDING SOSTITUITO DAL BLOCCO SUCCESSIVO CON LO STESSO SELETTORE
+    // padding-left: 2rem;
+    // padding-right: 2rem;
+    // padding-top: 0.75rem;
+    // padding-bottom: 0.75rem;
 	border: solid 1px #505050 !important;
   }
   
@@ -1132,7 +1138,8 @@ $color-removal: #ffeef0 !default;
 svg {
   width: 1.3em;
   height: 1.3em;
-  fill: #fff;
+  // SOVRASCRITTO DAL FILL CURRENTCOLOR NEL BLOCCO SUCCESSIVO
+  // fill: #fff;
 }
 
 // Importante: elimina uno stile che impostava a bianco il colore fill di tutte le SVG rompendo icone e pulsanti
@@ -1433,11 +1440,12 @@ body.mobile-menu-open {
 
 // QUESTIONARI
 
-@supports (color: rgb(0 0 0 / 0)) {
-  .answer-questionnaire__step-counter {
-    color: white;
-  }
-}
+// COLORE SOVRASCRITTO DAL BLOCCO SUCCESSIVO DEL CONTATORE
+// @supports (color: rgb(0 0 0 / 0)) {
+//   .answer-questionnaire__step-counter {
+//     color: white;
+//   }
+// }
 
 .answer-questionnaire__step-counter {
   display: inline-block;
