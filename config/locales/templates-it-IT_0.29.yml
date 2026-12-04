@@ -1,0 +1,68 @@
+---
+it:
+  decidim:
+    admin:
+      templates:
+        actions:
+          new_template: Nuovo modello
+        apply:
+          success: Modello applicato con successo.
+        copy:
+          success: Modello copiato con successo.
+        create:
+          success: Modello creato con successo.
+        destroy:
+          success: Modello eliminato con successo.
+        fetch:
+          error: Impossibile trovare questo modello. Si prega di ricaricare la pagina.
+        missing_resource: "(risorsa mancante)"
+        update:
+          error: Si è verificato un errore durante l'aggiornamento di questo modello.
+          success: Modello aggiornato con successo.
+    templates:
+      admin:
+        block_user_templates:
+          edit:
+            title: Modifica il modello di messaggi di blocco utente
+          index:
+            confirm_delete: Sei sicuro di voler eliminare questo modello?
+            title: Blocca messaggi utente
+          new:
+            title: Nuovo modello di messaggi utente blocco
+          template_chooser:
+            select_template: Seleziona una risposta modello
+        proposal_answer_templates:
+          edit:
+            title: Modifica modello di risposta proposta
+          form:
+            hint1_html: "<strong>%{organization}</strong> sarà sostituito dal nome
+              dell'organizzazione"
+            hint2_html: "<strong>%{name}</strong> sarà sostituito dal nome dell'organizzazione"
+            hint3_html: "<strong>%{admin}</strong> sarà sostituito dal nome dell'amministratore
+              (quello che risponde alla proposta)"
+            hint_html: "<strong>Suggerimento:</strong> È possibile utilizzare queste
+              variabili ovunque sul modello di risposta che verrà sostituito quando
+              si utilizza il modello"
+          index:
+            component_constraint: Aggiungi vincolo
+            confirm_delete: Sei sicuro di voler eliminare questo modello?
+            title: Risposte alle proposte
+          new:
+            title: New proposal answer template
+          template_chooser:
+            select_template: Select a template answer
+        questionnaire_templates:
+          edit:
+            empty: There are no questions yet.
+            title: Edit questionnaire template
+          new:
+            title: New questionnaire template
+      admin_log:
+        template:
+          create: "%{user_name} created the %{resource_name} questionnaire template"
+          delete: "%{user_name} deleted the %{resource_name} questionnaire template"
+          duplicate: "%{user_name} duplicated the %{resource_name} questionnaire template"
+          update: "%{user_name} updated the %{resource_name} questionnaire template"
+      template_types:
+        block_user: Block user messages
+        proposal_answer_templates: Proposal answers

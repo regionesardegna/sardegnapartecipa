@@ -1,0 +1,122 @@
+---
+it:
+  datetime:
+    widget:
+      label:
+        date: Seleziona la data per %{label}
+        time: Seleziona la data per %{label}
+      picker:
+        date_button: Apri selettore calendario per %{label}
+        time_button: Apri selettore calendario per %{label}
+  decidim:
+    application:
+      document:
+        visit_link: Visita il link
+      documents:
+        component_documents:
+          dummy: Documento del componente Dummy
+          meetings: Documenti dei Meetings
+    errors:
+      files:
+        file_cannot_be_processed: Il file non può essere elaborato
+        file_resolution_too_large: La risoluzione del file è troppo grande
+    forms:
+      attachment_link:
+        explanation: Guida per gli attachments
+    group_admins:
+      actions:
+        confirm_modal:
+          ok_add: Aggiungi un Amministratore
+          ok_remove: Rimuovi un Amministratore
+          title_add: Conferma il nuovo Amministratore
+          title_remove: Rimuovi l'Amministratore
+        confirm_remove_from_admin: Sei sicuro che vuoi rimuovere l'Amministratore
+          da questo gruppo?
+    group_members:
+      actions:
+        confirm_modal:
+          ok_remove: Rimuovi il membro
+          title_remove: Rimuovi il membro
+        confirm_promote_to_admin: Sei sicuro che vuoi aggiungere questo utente come
+          Amministratore?
+        confirm_remove_from_group: Sei sicuro che vuoi rimuovere questo utente come
+          Amministratore?
+    newsletters:
+      unsubscribe:
+        check_subscription_html: Se volessi iniziare a riceverle ancora, puoi riabilitare
+          la tua sottoscrizione sulla <a href="%{link}" target="_blank">pagina delle
+          impostazioni</a>.
+        subscription_preferences: Abbiamo aggiornato le tue preferenze di sottoscrizione,
+          e non riceverai più newsletters da %{organization_name}.
+    newsletters_opt_in:
+      unauthorized: Scusa, il link non è più disponibile.
+    notifications:
+      action_error: Si è verificato un errore durante l'aggiornamento delle notifiche.
+    reported_mailer:
+      hidden_automatically:
+        content: Contenuto segnalato
+        details: Dettagli
+        hello: Ciao %{name},
+        manage_moderations: Gestisci moderazioni
+        reason: Motivazione
+        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto
+          automaticamente.</p>
+        subject: Una risorsa è stata nascosta automaticamente
+      hidden_manually:
+        content: Contenuto segnalato
+        details: Dettagli
+        hello: Ciao %{name},
+        manage_moderations: Gestisci moderazioni
+        reason: Motivazione
+        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto
+          da %{moderator}.</p>
+        subject: Una risorsa è stata nascosta da %{moderator}
+    reports:
+      hide:
+        success: This resource has been hidden.
+      parent_hidden:
+        report_details: The parent resource was hidden
+    searches:
+      filters:
+        resource: "%{label} among %{collection}"
+    shared:
+      confirm_unload: Questa pagina contiene modifiche non salvate. Sei sicuro di
+        voler uscire?
+  emojis:
+    add_custom: Aggiungi un emoji personalizzato
+    categories:
+      activity: Attività
+      foods: Cibo e bevande
+      frequent: Usati frequentemente
+      nature: Animali e natura
+      people: Sorrisi e Persone
+      places: Viaggi e Posti
+      search: Risultato della ricerca
+    pick: Scegli un emoji…
+    search: Cerca
+    search_no_results_1: Oh no!
+    search_no_results_2: Quel emoji non può essere trovato
+    skins:
+      '1': Default
+      '2': Light
+      '3': Medium-Light
+      '4': Medium
+      '5': Medium-Dark
+      '6': Dark
+      choose: Choose default skin tone
+  layouts:
+    decidim:
+      footer:
+        current_organization_img: "%{organization} (Back home)"
+        help: Help
+        social_media: Social media
+        terms_of_service: Termini e condizioni d''uso
+      user_menu:
+        unread_conversations: You have unread conversations
+  time:
+    buttons:
+      close: Close
+      reset: Reset
+    formats:
+      help:
+        time_format: 'Format: hh:mm'

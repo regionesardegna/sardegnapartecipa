@@ -1,0 +1,58 @@
+---
+it:
+  decidim:
+    admin:
+      filters:
+        accepted_at_not_null:
+          label: Accettato
+          values:
+            'false': Non accettato
+            'true': Accettato
+        rejected_at_not_null:
+          label: Respinto
+          values:
+            'false': Non respinto
+            'true': Respinto
+        sent_at_not_null:
+          label: Inviato
+          values:
+            'false': Non inviato
+            'true': Inviato
+    components:
+      meetings:
+        actions:
+          reply_poll: Rispondi al sondaggio
+    meetings:
+      admin:
+        poll:
+          form:
+            announcement_html:
+            - Quando una domanda riceve risposte o viene pubblicata/chiusa, non può
+              più essere modificata.
+            - You can add a question at any time.
+            - The poll will be closed when the results of all created questions have
+              been published.
+            - Visit the <a href='%{admin_link}'>poll administration page</a> to send
+              questions and publish results.
+      meetings:
+        meeting:
+          reply_poll: Rispondi al sondaggio
+          view_poll: Visualizza sondaggio
+      polls:
+        answers:
+          index:
+            administrate: Amministra
+            title: Sondaggio
+          index_admin:
+            back_to_meeting: Torna all'incontro
+            title: Amministra sondaggio
+            view_poll: Visualizza sondaggio
+        questions:
+          closed_question:
+            announcement: Le risposte alla domanda sono state chiuse.
+            question: Domanda
+          index_admin:
+            statuses:
+              closed: Risultati inviati (chiusi)
+              published: Inviato (aperto)
+              unpublished: In attesa di essere inviato
