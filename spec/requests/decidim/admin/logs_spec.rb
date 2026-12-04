@@ -4,29 +4,34 @@ require "rails_helper"
 
 RSpec.describe "Admin logs", type: :request do
   include Devise::Test::IntegrationHelpers
+  include ActiveSupport::Testing::TimeHelpers
 
   let(:organization) { create(:organization, default_locale: :it, available_locales: [:it]) }
   let(:admin) { create(:user, :admin, :confirmed, locale: :it, organization:) }
   let(:regular_user) { create(:user, :confirmed, name: "Mario Rossi", locale: :it, organization:) }
 
   let!(:login_log) do
-    Decidim::ActionLogger.log(
-      :login,
-      regular_user,
-      regular_user,
-      nil,
-      visibility: "admin-only"
-    ).tap { |log| log.update_column(:created_at, Time.zone.parse("2026-11-20 10:00:00")) }
+    travel_to Time.zone.parse("2026-11-20 10:00:00") do
+      Decidim::ActionLogger.log(
+        :login,
+        regular_user,
+        regular_user,
+        nil,
+        visibility: "admin-only"
+      )
+    end
   end
 
   let!(:logout_log) do
-    Decidim::ActionLogger.log(
-      :logout,
-      admin,
-      admin,
-      nil,
-      visibility: "admin-only"
-    ).tap { |log| log.update_column(:created_at, Time.zone.parse("2026-11-25 15:00:00")) }
+    travel_to Time.zone.parse("2026-11-25 15:00:00") do
+      Decidim::ActionLogger.log(
+        :logout,
+        admin,
+        admin,
+        nil,
+        visibility: "admin-only"
+      )
+    end
   end
 
   before do

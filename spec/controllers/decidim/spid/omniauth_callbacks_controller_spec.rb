@@ -14,6 +14,7 @@ module Decidim
       end
 
       let(:organization) { create(:organization) }
+      let(:tenant) { Decidim::Spid.tenants.first }
       let(:provider) { "spid" }
       let(:fiscal_code) { "TINIT-RSSMRA80A01H501Z" }
       let(:oauth_signature) { OmniauthRegistrationForm.create_signature(provider, fiscal_code) }
@@ -38,7 +39,7 @@ module Decidim
         @request.host = organization.host
         @request.env["devise.mapping"] = ::Devise.mappings[:user]
         @request.env["decidim.current_organization"] = organization
-        session["tenant-spid-name"] = "spid"
+        session["tenant-spid-name"] = tenant.name
         session["spid-uid"] = fiscal_code
       end
 

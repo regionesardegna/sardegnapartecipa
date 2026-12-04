@@ -4,7 +4,7 @@ require "rails_helper"
 
 module Decidim
   describe "Layout delle email di Decidim", type: :mailer do
-    let(:organization) { create(:organization, name: "Sardegna Partecipa", host: "partecipa.sardegna.it") }
+    let(:organization) { create(:organization, name: { it: "Sardegna Partecipa" }, host: "partecipa.sardegna.it") }
     let(:user) { create(:user, organization: organization, email: "utente@example.org") }
 
     describe "Rendering dell'header e del footer" do
