@@ -44,12 +44,13 @@ development:
   # Reference: https://webpack.js.org/configuration/dev-server/
   dev_server:
     https: false
-    host: localhost
+    host: 127.0.0.1
     # Notice that we use a different port (to prevent blocking the default one) as
     # there will be at least two webpack servers running
     port: 3035
     # Hot Module Replacement updates modules while the application is running without a full reload
     hmr: false
+    live_reload: false
     # mini-css-extract-plugin is a required dependency in both cases.
     inline_css: true
     client:

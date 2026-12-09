@@ -1,5 +1,4 @@
-// This is a file that can be overridden by the application in order to override styles
-// Notice that this file is included at the very end of the stylesheets packs to have
+// This is a file that can be overridden by the application in order to override styles// Notice that this file is included at the very end of the stylesheets packs to have
 // more priority
 //
 // To override the Tailwind CSS configuration you can do so by following the instructions
@@ -289,7 +288,9 @@ $color-removal: #ffeef0 !default;
     align-items: center;
     grid-gap: 1rem;
     gap: 1rem;
-	max-width: none !important;
+    max-width: none !important;
+    margin-top: 1.25rem !important;
+    margin-bottom: 1.25rem !important;
   }
   
   @media (min-width: 1024px) {
@@ -936,6 +937,48 @@ $color-removal: #ffeef0 !default;
 
 // nasconde le sezioni sottostanti del megamenù primo livello
 
+
+header .menu-bar__dropdown-menu {
+  --tw-bg-opacity: 1;
+  background-color: white !important;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0px;
+  padding-bottom: 0.75rem;
+  --tw-text-opacity: 1;
+  color: rgb(var(--secondary-rgb) / var(--tw-bg-opacity, 1)) !important; 
+  border: solid 1px #505050 !important;
+}
+
+@supports (color: rgb(0 0 0 / 0)) {
+  header .menu-bar__dropdown-menu a {
+    color: rgb(var(--secondary-rgb) / var(--tw-bg-opacity, 1)) !important;
+  }
+}
+
+@media (min-width: 768px) {
+  header .menu-bar__dropdown-menu {
+    width: 100% !important;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu-bar__main-dropdown {
+    width: 320px !important;
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  header .menu-bar__main-dropdown__left {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   header .menu-bar__main-dropdown__bottom {
     display: none;
@@ -1069,15 +1112,6 @@ $color-removal: #ffeef0 !default;
     background-color: rgb(var(--secondary-rgb)) !important;
   }
 
-  // grandezza menù
-
-  @media (min-width: 1024px) {
-    .menu-bar__main-dropdown {
-      width: 640px !important;
-	  margin-top: 12px;
-    }
-  }
-
   @media (min-width: 768px) {
     .menu-bar__main-dropdown__menu {
       width: 100% !important;
@@ -1106,13 +1140,13 @@ $color-removal: #ffeef0 !default;
     color: rgb(255 255 255 / 1);
   }
   
-  // il menù secondario ha carattere verde
+  // il menù secondario ha carattere con colore secondario
 
   .menu-bar__secondary-dropdown__menu a {
     color: var(--secondary) !important;
   }
   
-  // il menù in pagina ha colore verde
+  // il menù in pagina ha colore secondario
   
   .participatory-space__nav-container {
     margin-left: 0px;
