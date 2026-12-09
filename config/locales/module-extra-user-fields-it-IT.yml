@@ -9,7 +9,8 @@ it:
         location: Luogo
         phone_number: Numero di telefono
         postal_code: Codice postale
-        personal_name: Nome e cognome
+        personal_name: Nome
+        surname: Cognome
         statutory_representative_email: Email del rappresentante legale
         underage: Minorenne
     errors:
@@ -48,6 +49,12 @@ it:
             location:
               description: Questo campo è un campo stringa. Se selezionato l'utente dovrà inserire il luogo.
               label: Abilita il campo Luogo
+            personal_name:
+              description: Questo campo è un campo stringa. Se selezionato l'utente dovrà inserire il suo nome di battesimo.
+              label: Abilita il campo Nome
+            surname:
+              description: Questo campo è un campo stringa. Se selezionato l'utente dovrà inserire il cognome.
+              label: Abilita il campo Cognome
             phone_number:
               description: Questo campo è un campo per inserimento del numero di telefono. Se selezionato l'utente lo dovrà inserire.
               label: Abilita il campo numero di telefono
@@ -80,7 +87,20 @@ it:
         male: Maschio
         other: Altro
       registration_form:
-        signup:
+       country_help: ''
+       date_of_birth_help: ''
+       gender_help: ''
+       personal_name_help: ''
+       phone_number_help: ''
+       postal_code_help: ''
+       statutory_representative_email_help: ''
+       underage_help: ''
+       location_help: ''
+       surname_help: ''
+       underage_limit_help: ''
+       phone_number_pattern_help: ''
+       pattern_help: ''
+       signup:
           legend: Informazioni personali aggiuntive
           underage: Ho meno di %{limit} anni e accetto di ottenere un'autorizzazione dei genitori
           country_help: ''
