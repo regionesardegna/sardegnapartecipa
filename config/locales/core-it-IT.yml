@@ -1859,7 +1859,7 @@ it:
         decidim_title: Sardegna ParteciPA
         download_open_data: Scarica i file Open Data
         log_in: Accedi
-        made_with_open_source: Sito web creato con <a target="_blank" href="https://github.com/decidim/decidim">software libero</a>.
+        made_with_open_source: Sito web creato con&nbsp;<a target="_blank" href="https://github.com/decidim/decidim">software libero</a>.
         resources: Risorse
         sign_up: Registrati
         terms_and_conditions: Termini e condizioni
