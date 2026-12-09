@@ -30,24 +30,18 @@ it:
           ok_remove: Rimuovi un Amministratore
           title_add: Conferma il nuovo Amministratore
           title_remove: Rimuovi l'Amministratore
-        confirm_remove_from_admin: Sei sicuro che vuoi rimuovere l'Amministratore
-          da questo gruppo?
+        confirm_remove_from_admin: Sei sicuro che vuoi rimuovere l'Amministratore da questo gruppo?
     group_members:
       actions:
         confirm_modal:
           ok_remove: Rimuovi il membro
           title_remove: Rimuovi il membro
-        confirm_promote_to_admin: Sei sicuro che vuoi aggiungere questo utente come
-          Amministratore?
-        confirm_remove_from_group: Sei sicuro che vuoi rimuovere questo utente come
-          Amministratore?
+        confirm_promote_to_admin: Sei sicuro che vuoi aggiungere questo utente come Amministratore?
+        confirm_remove_from_group: Sei sicuro che vuoi rimuovere questo utente come Amministratore?
     newsletters:
       unsubscribe:
-        check_subscription_html: Se volessi iniziare a riceverle ancora, puoi riabilitare
-          la tua sottoscrizione sulla <a href="%{link}" target="_blank">pagina delle
-          impostazioni</a>.
-        subscription_preferences: Abbiamo aggiornato le tue preferenze di sottoscrizione,
-          e non riceverai più newsletters da %{organization_name}.
+        check_subscription_html: Se volessi iniziare a riceverle ancora, puoi riabilitare la tua sottoscrizione sulla <a href="%{link}" target="_blank">pagina delle impostazioni</a>.
+        subscription_preferences: Abbiamo aggiornato le tue preferenze di sottoscrizione, e non riceverai più newsletters da %{organization_name}.
     newsletters_opt_in:
       unauthorized: Scusa, il link non è più disponibile.
     notifications:
@@ -59,8 +53,7 @@ it:
         hello: Ciao %{name},
         manage_moderations: Gestisci moderazioni
         reason: Motivazione
-        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto
-          automaticamente.</p>
+        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto automaticamente.</p>
         subject: Una risorsa è stata nascosta automaticamente
       hidden_manually:
         content: Contenuto segnalato
@@ -68,8 +61,7 @@ it:
         hello: Ciao %{name},
         manage_moderations: Gestisci moderazioni
         reason: Motivazione
-        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto
-          da %{moderator}.</p>
+        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto da %{moderator}.</p>
         subject: Una risorsa è stata nascosta da %{moderator}
     reports:
       hide:
@@ -80,8 +72,7 @@ it:
       filters:
         resource: "%{label} among %{collection}"
     shared:
-      confirm_unload: Questa pagina contiene modifiche non salvate. Sei sicuro di
-        voler uscire?
+      confirm_unload: Questa pagina contiene modifiche non salvate. Sei sicuro di voler uscire?
   emojis:
     add_custom: Aggiungi un emoji personalizzato
     categories:

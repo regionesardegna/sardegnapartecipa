@@ -35,14 +35,10 @@ it:
           edit:
             title: Modifica modello di risposta proposta
           form:
-            hint1_html: "<strong>%{organization}</strong> sarà sostituito dal nome
-              dell'organizzazione"
+            hint1_html: "<strong>%{organization}</strong> sarà sostituito dal nome dell'organizzazione"
             hint2_html: "<strong>%{name}</strong> sarà sostituito dal nome dell'organizzazione"
-            hint3_html: "<strong>%{admin}</strong> sarà sostituito dal nome dell'amministratore
-              (quello che risponde alla proposta)"
-            hint_html: "<strong>Suggerimento:</strong> È possibile utilizzare queste
-              variabili ovunque sul modello di risposta che verrà sostituito quando
-              si utilizza il modello"
+            hint3_html: "<strong>%{admin}</strong> sarà sostituito dal nome dell'amministratore (quello che risponde alla proposta)"
+            hint_html: "<strong>Suggerimento:</strong> È possibile utilizzare queste variabili ovunque sul modello di risposta che verrà sostituito quando si utilizza il modello"
           index:
             component_constraint: Aggiungi vincolo
             confirm_delete: Sei sicuro di voler eliminare questo modello?

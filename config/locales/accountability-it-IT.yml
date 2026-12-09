@@ -57,8 +57,7 @@ it:
           new:
             download_export: Scarica l'esportazione in formato CSV
             import: Importa
-            info: |
-              <p>Si consiglia di seguire questi passaggi:</p><ol><li>Creare gli stati per i risultati che si desidera aggiungere (<a href='%{link_new_status}' target='_blank'>link</a>)</li><li>Creare manualmente almeno un risultato attraverso questo pannello di amministrazione (<a href='%{link_new_result}' target='_blank'>link</a>) prima di utilizzare Importa, per avere una migliore comprensione del formato e di ciò che è necessario compilare.</li><li>Scaricare l'esportazione nel formato CSV (%{link_export_csv})</li><li>Effettuare le modifiche localmente. È possibile modificare solo le seguenti colonne del CSV:</li></ol><ul><li><b>categoria/id:</b> ID per la categoria</li><li><b>scope/id:</b> ID per l'ambito</li><li><b>parent/id:</b> ID dell'origine (per i risultati correlati). Opzionale</li><li><b>titolo/I18N:</b> Titolo sulla lingua X</li><li><b>descrizione/I18N:</b> Descrizione sulla lingua X</li><li><b>start_date:</b> data in cui il risultato inizia l'esecuzione (formato AAAA-MM-DD)</li><li><b>end_date:</b> data in cui il risultato termina l'esecuzione (formato AAAA-MM-DD)</li><li><b>status/id:</b> ID dello stato per questo risultato</li><li><b>progresso:</b> Percentuale (da 0 a 100) dell'esecuzione</li><li><b>proposte_ids:</b> ID interno delle relative proposte (separate da una virgola). Viene convertito automaticamente in <span class='attribute-name'>proposal_url</span></li></ul>
+            info: "<p>Si consiglia di seguire questi passaggi:</p><ol><li>Creare gli stati per i risultati che si desidera aggiungere (<a href='%{link_new_status}' target='_blank'>link</a>)</li><li>Creare manualmente almeno un risultato attraverso questo pannello di amministrazione (<a href='%{link_new_result}' target='_blank'>link</a>) prima di utilizzare Importa, per avere una migliore comprensione del formato e di ciò che è necessario compilare.</li><li>Scaricare l'esportazione nel formato CSV (%{link_export_csv})</li><li>Effettuare le modifiche localmente. È possibile modificare solo le seguenti colonne del CSV:</li></ol><ul><li><b>categoria/id:</b> ID per la categoria</li><li><b>scope/id:</b> ID per l'ambito</li><li><b>parent/id:</b> ID dell'origine (per i risultati correlati). Opzionale</li><li><b>titolo/I18N:</b> Titolo sulla lingua X</li><li><b>descrizione/I18N:</b> Descrizione sulla lingua X</li><li><b>start_date:</b> data in cui il risultato inizia l'esecuzione (formato AAAA-MM-DD)</li><li><b>end_date:</b> data in cui il risultato termina l'esecuzione (formato AAAA-MM-DD)</li><li><b>status/id:</b> ID dello stato per questo risultato</li><li><b>progresso:</b> Percentuale (da 0 a 100) dell'esecuzione</li><li><b>proposte_ids:</b> ID interno delle relative proposte (separate da una virgola). Viene convertito automaticamente in <span class='attribute-name'>proposal_url</span></li></ul>\n"
             title: Importa risultati da un file CSV
         imports:
           create:
@@ -217,15 +216,7 @@ it:
           search: Cerca azioni
         show:
           stats:
-            attendees: Partecipanti
             back_to_resource: Torna al risultato
-            comments: Commenti
-            contributions: Contributi
-            last_edited_by: Ultima modifica del
-            last_updated_at: Ultimo aggiornamento alle
-            meetings: Riunioni
-            proposals: Proposte
-            votes: Voti
         timeline:
           title: Evoluzione del progetto
     admin:
@@ -244,16 +235,12 @@ it:
         name: Accountability
         settings:
           global:
-            categories_label: Nome per "Categorie"
             comments_enabled: Commenti abilitati
             comments_max_length: Lunghezza massima dei commenti (Lasciare 0 per il valore predefinito)
             display_progress_enabled: Mostra avanzamento
-            heading_leaf_level_results: Nome per "Progetti"
-            heading_parent_level_results: Nome per "Risultati"
             intro: Introduzione
             scope_id: Obiettivi
             scopes_enabled: Ambiti abilitati
-            subcategories_label: Nome per "Sottocategorie"
           step:
             comments_blocked: Commenti bloccati
     events:

@@ -97,13 +97,7 @@ it:
         other: Gruppi di utenti
   booleans:
     'false': 'No'
-    'true': 'Si'
-  carrierwave:
-    errors:
-      file_cannot_be_processed:
-      file_resolution_too_large: La risoluzione del file è troppo grande
-      file_size_too_large: La dimensione del file è troppo grande
-      not_inside_organization: Il file non è collegato a nessuna organizzazione
+    'true': Si
   date:
     buttons:
       close: Chiudere
@@ -170,7 +164,7 @@ it:
     accessibility:
       external_link: Collegamento esterno
       front_page_link: Va alla prima pagina
-      logo: "Logo ufficiale di %{organization}"
+      logo: Logo ufficiale di %{organization}
       opens_in_new_tab: Apre in una nuova scheda
       secondary_menu: Menu secondario
       skip_button: Vai al contenuto principale
@@ -324,10 +318,6 @@ it:
         title:
           one: "%{count} commento"
           other: "%{count} commenti"
-      compare_draft:
-        continue: Prosegui
-        no_similars_found: Nessun emendamento simile trovato.
-        title: Emendamenti simili
       created:
         error: Si è verificato un errore durante la creazione della proposta di emendamento.
         success: La proposta di emendamento è stata creata con successo.
@@ -351,7 +341,9 @@ it:
             Questo emendamento per il %{amendable_type} %{proposal_link}
             è in fase di valutazione.
           promoted: Promosso a un %{amendable_type}.
-          rejected: "Questa emendazione per lo %{amendable_type} %{amendable_link}\nstata respinta su <strong>%{announcement_date}</strong>."
+          rejected: |-
+            Questa emendazione per lo %{amendable_type} %{amendable_link}
+            stata respinta su <strong>%{announcement_date}</strong>.
           withdrawn: |-
             Questo emendamento per il %{amendable_type} %{proposal_link}
             è stato ritirato dall'autore.
@@ -387,8 +379,6 @@ it:
         steps:
           '1': Crea il tuo emendamento
           '2': Confronta il tuo emendamento
-          '3': Completa il tuo emendamento
-          '4': Pubblica il tuo emendamento
     anonymous_user: Anonimo
     application:
       document:
@@ -443,6 +433,11 @@ it:
         explanation: Invia il tuo numero di cellulare in modo che possiamo controllare la tua identità.
         name: Codice via SMS
       started_at: Iniziato a %{timestamp}
+      admin:
+        default:
+          help:
+          - Testo informativo o di aiuto per questo metodo di verifica.
+          - Testo informativo o di aiuto per questo metodo di verifica.
     authorization_modals:
       content:
         expired:
@@ -467,7 +462,7 @@ it:
           title: L'autorizzazione è ancora in corso
         unauthorized:
           explanation: Siamo spiacenti, non è possibile eseguire questa azione poiché alcuni dati di autorizzazione non corrispondono.
-          invalid_field: "Il valore %{field} %{value} non è valido."
+          invalid_field: Il valore %{field} %{value} non è valido.
           ok: Ok
           title: Non autorizzato
         unconfirmed:
@@ -685,8 +680,7 @@ it:
         ready: Pronto
       show:
         download_data: Scarica i dati
-        download_data_description_html: |-
-          Un file contenente tutte le informazioni associate al tuo account verrà inviato a <strong>%{user_email}</strong>. Questa email conterrà un file .zip e una password per aprirlo.<br/><br/>Per decomprimere il file, avrai bisogno di <a href="https://www.7-zip.org/">7-Zip</a> (per Windows) o <a href="https://www.keka.io/">Keka</a> (per MacOS). Se si utilizza Linux, la maggior parte delle volte il software predefinito è sufficiente. In caso contrario, è possibile utilizzare <a href="https://gitlab.gnome.org/GNOME/file-roller">File Roller</a> o <a href="https://peazip.github.io">PeaZip</a>).
+        download_data_description_html: Un file contenente tutte le informazioni associate al tuo account verrà inviato a <strong>%{user_email}</strong>. Questa email conterrà un file .zip e una password per aprirlo.<br/><br/>Per decomprimere il file, avrai bisogno di <a href="https://www.7-zip.org/">7-Zip</a> (per Windows) o <a href="https://www.keka.io/">Keka</a> (per MacOS). Se si utilizza Linux, la maggior parte delle volte il software predefinito è sufficiente. In caso contrario, è possibile utilizzare <a href="https://gitlab.gnome.org/GNOME/file-roller">File Roller</a> o <a href="https://peazip.github.io">PeaZip</a>).
         request_data: Richiedi dati
     editor_images:
       create:
@@ -754,6 +748,29 @@ it:
             email_outro: Hai ricevuto questa notifica perché stai seguendo %{amendable_title}. È possibile interrompere la ricezione di notifiche facendo clic sul pulsante "Smetti di seguire" nella pagina del contenuto che stai seguendo.
             email_subject: Un emendamento di %{emendation_author_nickname} è stato pubblicato come nuovo %{amendable_type}
             notification_title: Un <a href="%{emendation_path}">emendamento rifiutato</a> per <a href="%{amendable_path}">%{amendable_title}</a> è stato pubblicato come nuovo %{amendable_type} da <a href="%{emendation_author_path}">%{emendation_author_nickname}
+        emendation_promoted:
+          follower:
+            email_intro: 'An emendation has been published for %{amendable_title}. You can see it from this page:'
+            email_outro: You have received this notification because you are an author of %{amendable_title}.
+            email_subject: An emendation from %{emendation_author_nickname} has been published as a new %{amendable_type}
+      gamification:
+        badge_earned:
+          email_intro: Congratulations! You have earned the <a href="%{resource_url}">%{badge_name} badge</a> (level %{current_level}).
+          email_subject: 'You have earned a new badge: %{badge_name}!'
+          notification_title: Congratulations! You have earned the <a href="%{resource_path}">%{badge_name} badge</a> (level %{current_level}).
+        level_up:
+          email_intro: Congratulations! You have reached level %{current_level} on the <a href="%{resource_url}">%{badge_name} badge</a>!
+          email_subject: You have reached level %{current_level} on the %{badge_name} badge!
+          notification_title: Congratulations! You have reached level %{current_level} on the <a href="%{resource_path}">%{badge_name} badge</a>!
+      nickname_event:
+        notification_body: Abbiamo corretto il modo in cui vengono usati i nickname in modo che non ci siano duplicati, ed è per questo che abbiamo rimosso la regola del sensitive case. <br/> Il tuo nickname è stato creato dopo un altro identico, quindi lo abbiamo rinominato automaticamente. Puoi cambiarlo da <a href="%{link_to_account_settings}">le impostazioni del tuo account</a>.
+      notification_event:
+        notification_title: Si è verificato un evento di <a href="%{resource_path}">%{resource_title}</a>.
+      users:
+        user_officialized:
+          email_intro: Participant %{name} (%{nickname}) has been officialized.
+          email_outro: You have received this notification because you are an administrator of the organization.
+          notification_title: Participant %{name} (%{nickname}) has been officialized.
     export_mailer:
       download_your_data_export:
         click_button: 'Clicca sul link per scaricare i tuoi dati.<br/>Il file sarà disponibile fino a %{date}.<br/>Avrai bisogno di <a href="https://www.7-zip.org/">7-Zip</a> (per Windows), <a href="https://www.keka.io/en/">Keka</a> (per MacOS) o <a href="https://peazip.github.io">PeaZip</a> (per Linux) per aprirlo. Password: %{password}'
@@ -849,7 +866,7 @@ it:
       badges:
         followers:
           conditions:
-            - Essere attivi e seguire altre persone sicuramente farà sì che altre persone ti seguano.
+          - Essere attivi e seguire altre persone sicuramente farà sì che altre persone ti seguano.
           description: Questo badge è concesso quando raggiungi un certo numero di follower. %{organization_name} è una rete sociale e politica, intreccia la tua rete per comunicare con altre persone nella piattaforma.
           description_another: Questo utente ha %{score} follower.
           description_own: "%{score} utenti ti stanno seguendo."
@@ -868,7 +885,6 @@ it:
       title: Quali sono i distintivi?
     group_admins:
       actions:
-        are_you_sure: Sei sicuro? Questo non rimuoverà l'utente dal gruppo.
         demote_admin: Rimuovi l'amministratore
       demote:
         error: Si è verificato un errore durante la rimozione di questo utente dall'elenco degli amministratori.
@@ -898,7 +914,6 @@ it:
         error: Si è verificato un errore accettando questa richiesta di iscrizione.
         success: Richiesta di iscrizione accettata con successo.
       actions:
-        are_you_sure: Sei sicuro?
         promote_to_admin: Rendere amministratore
         remove_from_group: Rimuovi utente
       index:
@@ -1136,13 +1151,11 @@ it:
         main_image: Immagine principale
     newsletters:
       unsubscribe:
-        check_subscription: .
         error: Si è verificato un errore durante la cancellazione della registrazione.
         success: Hai annullato l'iscrizione.
         token_error: Il link è scaduto.
         unsubscribe: Annulla l'iscrizione
     newsletters_opt_in:
-      unathorized: Spiacenti, questo link non è più disponibile.
       update:
         error: Si è verificato un errore durante il salvataggio delle impostazioni della newsletter.
         success: Impostazioni newsletter aggiornate correttamente.
@@ -1229,7 +1242,6 @@ it:
           proposals: Proposte
           proposals_explanation: Fare proposte, sostenere quelle esistenti e promuovere le modifiche che vuoi vedere.
         footer_sub_hero:
-          footer_sub_hero_body: Costruiamo una società più aperta, trasparente e collaborativa. Unisciti, partecipa e decidi.
           footer_sub_hero_body_html: Costruiamo una società più aperta, trasparente e collaborativa.<br /> Unisciti, partecipa e decidi.
           footer_sub_hero_headline: Benvenuto sulla piattaforma partecipativa di %{organization}.
           register: Registrati
@@ -1268,8 +1280,6 @@ it:
           alert: Abbiamo aggiornato i nostri Termini di Servizio, si prega di rivederli.
           body: Ti preghiamo di prendere un momento per rivedere gli aggiornamenti dei nostri Termini di Servizio. Altrimenti non sarai in grado di utilizzare la piattaforma.
           title: 'Richiesto: Revisione degli aggiornamenti dei nostri termini di servizio'
-    participatory_space_private_users:
-      not_allowed: Non sei autorizzato a visualizzare questo contenuto
     passwords:
       update:
         error: Si è verificato un errore durante l'aggiornamento della password.
@@ -1292,10 +1302,6 @@ it:
         members: Utenti
         officialized: Partecipante ufficiale
         send_private_message: Invia messaggio privato
-      sidebar:
-        badges:
-          info: I badge vengono guadagnati eseguendo attività specifiche sulla piattaforma.
-          title: Badge
       user:
         actions:
           create_user_group: Crea un gruppo
@@ -1311,22 +1317,8 @@ it:
           message: Messaggio
           resend_email_confirmation_instructions: Rispedire le istruzioni per la conferma dell'email
         confirmation_instructions_sent: Istruzioni di conferma e-mail inviate.
-        create_user_group: Crea un gruppo
-        edit_profile: Modifica Profilo
-        edit_user_group: Modifica il profilo del gruppo
         fill_in_email_to_confirm_it: Per favore, inserisci l'email del tuo gruppo per confermarlo.
-        invite_user: Invita utente
-        join_user_group: Richiesta di iscrizione al gruppo
-        leave_user_group: Lascia il gruppo
-        manage_user_group_admins: Gestisci amministratori
-        manage_user_group_users: Gestisci i membri
-        resend_email_confirmation_instructions: Rispedire le istruzioni per la conferma dell'email
     reported_mailer:
-      hide:
-        hello: Ciao %{name},
-        manage_moderations: Gestire le moderazioni
-        report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato nascosto automaticamente.</p>
-        subject: A resource has been hidden automatically
       report:
         authors: Autori
         content: Contenuto segnalato
@@ -1412,7 +1404,6 @@ it:
       flag_user_modal:
         already_reported: Questo contenuto è già stato segnalato e sarà esaminato da un amministratore.
         block: Block this participant
-        close: Chiudi
         description: Che cosa è inappropriato riguardo all'utente?
         does_not_belong: Contiene attività illegali, minacce di suicidio, informazioni personali o qualcos'altro che ritieni non sia pertinente su %{organization_name}.
         hide: Nascondi tutti i loro contenuti
@@ -1501,7 +1492,7 @@ it:
       notify:
         body_1: L'utente %{user} è stato segnalato da %{token}
         body_2: 'Motivo: %{reason}'
-        details: Dettagli forniti dall'utente 
+        details: Dettagli forniti dall'utente
         greetings: Salve,<br/>%{organization_name}<br/><a href="%{organization_url}">%{organization_url}</a>
         hello: Ciao %{admin},
         subject: Un nuovo utente è stato segnalato in %{organization_name}
@@ -1547,11 +1538,11 @@ it:
     failure:
       already_authenticated: Sei già iscritto.
       inactive: Il tuo account non è ancora attivato.
-      invalid: '%{authentication_keys} o password non validi.'
+      invalid: "%{authentication_keys} o password non validi."
       invited: Hai un invito in sospeso, accettalo per completare la creazione del tuo account.
       last_attempt: Hai ancora un tentativo prima che il tuo account sia bloccato.
       locked: Il tuo account è bloccato.
-      not_found_in_database: '%{authentication_keys} o password non validi.'
+      not_found_in_database: "%{authentication_keys} o password non validi."
       timeout: La sessione è scaduta. Accedi di nuovo per continuare.
       unauthenticated: Devi accedere o registrarti per continuare.
     invitations:
@@ -1627,8 +1618,8 @@ it:
         confirm_new_password: Conferma la nuova password
         new_password: Nuova password
         old_password_help: Per confermare le modifiche al tuo account, inserisci la tua password attuale.
-        password_help: "Minimo %{minimum_characters} caratteri, non deve essere troppo comune (es. 123456) e deve essere diversa dal tuo nickname e dalla tua email."
-        password_help_admin: "Minimo %{minimum_characters} caratteri, non deve essere troppo comune (es. 123456), deve essere diversa dal tuo nickname e dalla tua email e deve essere diversa dalle tue password precedenti."
+        password_help: Minimo %{minimum_characters} caratteri, non deve essere troppo comune (es. 123456) e deve essere diversa dal tuo nickname e dalla tua email.
+        password_help_admin: Minimo %{minimum_characters} caratteri, non deve essere troppo comune (es. 123456), deve essere diversa dal tuo nickname e dalla tua email e deve essere diversa dalle tue password precedenti.
         title: Cambia password
       new:
         forgot_your_password: Hai dimenticato la password?
@@ -1735,28 +1726,10 @@ it:
   emojis:
     button: Aggiungi emoji
     categories:
-      activities: Attività
-      animals-nature: Animali & Natura
       custom: Personalizzato
       flags: Flags
-      food-drink: Cibi e bevande
       objects: Oggetti
-      people-body: Persone & Corpo
-      recents: Usati di recente
-      smileys-emotion: Sorrisi ed Emozioni
       symbols: Simboli
-      travel-places: Viaggi & Luoghi
-    error:
-      load: Impossibile caricare le emoji
-    recents:
-      clear: Cancella le emoji recenti
-      none: Non hai ancora selezionato nessuna emojis
-    retry: Riprova
-    search:
-      _: Cerca emoji...
-      clear: Cancella ricerca
-      error: Ricerca emojis non riuscita
-      not_found: Nessun risultato trovato
   errors:
     messages:
       allowed_file_content_types: 'sono consentiti solo i file con le seguenti estensioni: %{types}'
@@ -1822,9 +1795,8 @@ it:
         dialog:
           accept_all: Accetta tutti
           accept_only_essential: Accetta solo essenziali
-          #description: Utilizziamo i cookie sul nostro sito web per migliorare le prestazioni e i contenuti del sito. I cookie ci consentono di fornire un'esperienza utente più personalizzata e l'integrazione con i canali social.
-          description: "Questo sito utilizza cookie tecnici necessari al funzionamento sempre attivi e, previo consenso, cookie di preferenza e analytics. Puoi accettarli, rifiutarli o personalizzare le tue scelte. Maggiori informazioni sono disponibili nella <b><a href=\"https://sardegnapartecipa.regione.sardegna.it/pages/cookie_policy\">Cookie Policy</a></b> e la <b><a href=\"https://sardegnapartecipa.regione.sardegna.it/pages/privacy\">Privacy Policy</a></b> del sito. Le preferenze possono essere sempre modificate tramite \"Impostazioni cookie\" nel footer."
-          settings: Personalizza #Impostazioni
+          description: Questo sito utilizza cookie tecnici necessari al funzionamento sempre attivi e, previo consenso, cookie di preferenza e analytics. Puoi accettarli, rifiutarli o personalizzare le tue scelte. Maggiori informazioni sono disponibili nella <b><a href="https://sardegnapartecipa.regione.sardegna.it/pages/cookie_policy">Cookie Policy</a></b> e la <b><a href="https://sardegnapartecipa.regione.sardegna.it/pages/privacy">Privacy Policy</a></b> del sito. Le preferenze possono essere sempre modificate tramite "Impostazioni cookie" nel footer.
+          settings: Personalizza
           title: Informazioni sui cookie utilizzati sul sito web
         modal:
           accept_all: Accetta tutti
@@ -1832,8 +1804,7 @@ it:
           analytics:
             description: Questi cookie sono utilizzati per misurare e analizzare l'audience del sito web al fine di migliorarne le funzionalità.
             title: Analisi e statistiche
-          #description: Utilizziamo i cookie per garantire le funzionalità di base del sito web e per migliorare la tua esperienza online. Puoi configurare e accettare l'uso dei cookie, o modificare le tue opzioni di consenso, in qualsiasi momento.
-          description: "Questo sito utilizza cookie tecnici necessari al funzionamento sempre attivi e, previo consenso, cookie di preferenza e analytics. Puoi accettarli, rifiutarli o personalizzare le tue scelte. Maggiori informazioni sono disponibili nella <b><a href=\"https://sardegnapartecipa.regione.sardegna.it/pages/cookie_policy\">Cookie Policy</a></b> e la <b><a href=\"https://sardegnapartecipa.regione.sardegna.it/pages/privacy\">Privacy Policy</a></b> del sito. Le preferenze possono essere sempre modificate tramite \"Impostazioni cookie\" nel footer."
+          description: Questo sito utilizza cookie tecnici necessari al funzionamento sempre attivi e, previo consenso, cookie di preferenza e analytics. Puoi accettarli, rifiutarli o personalizzare le tue scelte. Maggiori informazioni sono disponibili nella <b><a href="https://sardegnapartecipa.regione.sardegna.it/pages/cookie_policy">Cookie Policy</a></b> e la <b><a href="https://sardegnapartecipa.regione.sardegna.it/pages/privacy">Privacy Policy</a></b> del sito. Le preferenze possono essere sempre modificate tramite "Impostazioni cookie" nel footer.
           essential:
             description: Questi cookie abilitano le funzionalità chiave del sito web e aiutano a mantenere sicura la navigazione. Vengono salvati automaticamente nel browser e non possono essere disattivati.
             title: Essenziali
@@ -1862,7 +1833,6 @@ it:
         made_with_open_source: Sito web creato con&nbsp;<a target="_blank" href="https://github.com/decidim/decidim">software libero</a>.
         resources: Risorse
         sign_up: Registrati
-        terms_and_conditions: Termini e condizioni
       header:
         log_in: Accedi
         main_menu: Menù principale
@@ -1880,10 +1850,6 @@ it:
         mark_as_read: Segna come già letto
       offline_banner:
         cache_version_page: Oooops! Your network is offline. This is a previously cached version of the page you are visiting, perhaps the content is not up to date.
-      shared:
-        layout_item:
-          next: Elemento successivo
-          prev: Elemento precedente
       social_media_links:
         facebook: "%{organization} su Facebook"
         github: "%{organization} su GitHub"

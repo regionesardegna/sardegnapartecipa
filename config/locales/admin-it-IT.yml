@@ -103,6 +103,7 @@ it:
         welcome_notification_body: Testo del messaggio di Benvenuto
         welcome_notification_subject: Oggetto della mail con messaggio di Benvenuto
         youtube_handler: Gestore di YouTube
+        enable_machine_translations: Enable machine translations
       participatory_space_private_user:
         email: Email
         name: Nome
@@ -365,7 +366,7 @@ it:
           reason: Motivazione
           success: Il trasferimento è stato completato con successo.
           title: Trasferimento
-        'true': 'Si'
+        'true': Si
         user_name: Utente
       content_blocks:
         create:
@@ -383,20 +384,11 @@ it:
           update: Aggiorna
       dashboard:
         pending_moderations:
-          anouncement:
-            one: C'è %{count} moderazione in sospeso
-            other: Ci sono %{count} moderazioni in sospeso
           goto_moderation: Vai alle moderazioni globali
           title: Moderazioni in sospeso
         show:
           dropdown: Menu a tendina
           view_more_logs: Visualizza più registri
-      domain_whitelist:
-        form:
-          domain_too_short: Dominio troppo corto
-        update:
-          error: Impossibile aggiornare la whitelist dei domini.
-          success: Whitelist dei domini aggiornata con successo.
       exports:
         export_as: "%{name} esporta come %{export_format}"
         formats:
@@ -413,12 +405,12 @@ it:
           label: Invito accettato
           values:
             'false': 'No'
-            'true': 'Sì'
+            'true': Sì
         last_sign_in_at_present:
           label: Accesso mai effettuato
           values:
             'false': 'No'
-            'true': 'Sì'
+            'true': Sì
         moderated_users:
           reports_reason_eq:
             label: Motivo della segnalazione
@@ -579,7 +571,6 @@ it:
         components: Componenti
         configuration: Configurazione
         content: Contenuto segnalato
-        external_domain_whitelist: Consenti l'uso di domini esterni
         help_sections: Sezioni di Aiuto
         homepage: Homepage
         impersonations: Impersonificazioni
@@ -596,6 +587,8 @@ it:
         static_pages: Pagine
         user_groups: Gruppi
         users: Partecipanti
+        authorization_revocation:
+          no_data: Nessun dato
       metrics:
         metrics:
           see_more_metrics: Visualizza Ulteriori Dettagli
@@ -869,17 +862,6 @@ it:
             layout_appearance_title: Modifica aspetto del layout
             preview: Anteprima
           omnipresent_banner_appearance_title: Modifica banner onnipresente
-      organization_external_domain_whitelist:
-        edit:
-          update: Aggiorna
-        external_domain:
-          down: Giù
-          external_domain: Dominio esterno
-          remove: Rimuovi
-          up: Su
-        form:
-          add: Aggiungi alla whitelist
-          title: Whitelist di domini esterni
       participatory_space_private_users:
         create:
           error: Si è verificato un errore durante l'aggiunta di un utente privato per questo spazio partecipativo.
@@ -979,6 +961,9 @@ it:
           add_images: Aggiungi immagini
           edit_images: Modifica immagini
           gallery_legend: Aggiungi una galleria di immagini (opzionale)
+        adjacent_navigation:
+          previous: Previous
+          previous_title: Previous item
       static_page_topics:
         create:
           error: Si è verificato un errore durante la creazione di un nuovo argomento.
@@ -1114,6 +1099,7 @@ it:
         title: Azioni
         unhide: unhide
         unreport: Non inserire
+        parent_hidden: Non puoi mostrare questa risorsa perché l'elemento superiore è ancora nascosto.
       admin:
         reportable:
           hide:
@@ -1122,6 +1108,7 @@ it:
           unhide:
             invalid: C'è stato un problema nel mostrare la risorsa.
             success: Risorsa correttamente non rilevata.
+            parent_invalid: There was a problem unhiding the resource. Parent is not visible.
           unreport:
             invalid: Si è verificato un problema cercando di visualizzare la risorsa .
             success: OK, la risorda è visualizzabile.

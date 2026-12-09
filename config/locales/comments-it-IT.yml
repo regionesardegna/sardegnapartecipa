@@ -19,6 +19,8 @@ it:
         title: Titolo
       proposals_import:
         scope_id: Ambito
+    models:
+      decidim/comments/comment_upvoted_event: Commento approvato
   activerecord:
     models:
       decidim/budgets/budget:
@@ -107,7 +109,7 @@ it:
             selected: Selezionato
             selected_options:
               'no': 'No'
-              'yes': 'Sì'
+              'yes': Sì
             title: Progetti
             update: Modifica
             update_budget_button: Aggiorna il budget del progetto
@@ -121,17 +123,17 @@ it:
           update_budget:
             invalid: 'Questi progetti sono già nello stesso bilancio o i loro budget sono più del massimo consentito: %{projects}.'
             select_a_project: Seleziona un progetto.
-            success: 'Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.'
+            success: Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.
           update_category:
-            invalid: 'Questi progetti avevano già la categoria %{subject_name} %{projects}.'
+            invalid: Questi progetti avevano già la categoria %{subject_name} %{projects}.
             select_a_category: Seleziona una categoria.
             select_a_project: Seleziona un progetto.
-            success: 'Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.'
+            success: Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.
           update_scope:
-            invalid: 'Questi progetti avevano già la categoria %{subject_name} e l''ambito %{projects}.'
+            invalid: Questi progetti avevano già la categoria %{subject_name} e l'ambito %{projects}.
             select_a_project: Seleziona un progetto.
             select_a_scope: Seleziona un ambito.
-            success: 'Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.'
+            success: Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.
           update_selected:
             invalid:
               selected: 'Questi progetti sono già stati selezionati per l''implementazione: %{projects}.'
@@ -157,7 +159,7 @@ it:
           orders:
             description: Gli utenti riceveranno un'email con link ai budget dove hanno l'ordine in sospeso.
             title:
-              one: Stai per inviare un promemoria email a %{count} utente 
+              one: Stai per inviare un promemoria email a %{count} utente
               other: Stai per inviare un promemoria email a %{count} utenti
       admin_log:
         budget:
@@ -179,7 +181,7 @@ it:
           more_than_one: elimina il tuo voto su %{name} e ricomincia
           only_one: cancella il tuo voto e ricomincia.
         count:
-          one: "Bilancio %{count}"
+          one: Bilancio %{count}
           other: "%{count} budgets"
         empty: Non ci sono ancora bilanci
         finished_message: Hai terminato il processo di votazione. Grazie per aver partecipato!
@@ -315,10 +317,19 @@ it:
             other: Hai voti incompiuti nel voto del bilancio partecipativo
     comments:
       comments_title: Commenta
+      comment_thread:
+        accessibility_label: Discussione avviata da %{full_name} il %{date}
+      comments:
+        delete:
+          error: Il commento non può essere cancellato.
+      last_activity:
+        new_comment: 'Nuovo commento:'
     components:
       add_comment_form:
         form:
           submit_root_comment: Commenta
+          form_error: Il testo è obbligatorio e non può superare i %{length} caratteri.
+          submit_reply: Pubblica risposta
       budgets:
         actions:
           comment: Commenta
@@ -367,6 +378,35 @@ it:
               disabled: Votazioni disabilitate
               enabled: Voto abilitato
               finished: Votazione conclusa
+      comment:
+        cancel_reply: Annulla risposta
+        comment_label: Commento %{comment_id}
+        comment_label_reply: Commento %{comment_id} (risposta al commento %{parent_comment_id})
+        controls_label: Comandi del commento
+        delete: Elimina
+        deleted_user: Utente eliminato
+        hide_replies:
+          one: Nascondi risposta
+          other: Nascondi le %{count} risposte
+        moderated_at: Commento moderato il %{date}
+        report:
+          action: Segnala
+          already_reported: Questo contenuto è già stato segnalato e sarà revisionato da un amministratore.
+          description: Ritieni che questo contenuto sia inappropriato?
+          details: Motivazione
+          reasons:
+            does_not_belong: Contiene attività illegali, minacce di suicidio, informazioni personali o altri contenuti che ritieni non debbano stare su %{organization_name}.
+        show_replies:
+          one: Mostra risposte
+          other: Mostra %{count} risposte
+      down_vote_button:
+        label:
+          one: Dislike button. %{count} dislike
+          other: Dislike button. %{count} dislikes
+      up_vote_button:
+        label:
+          one: Like button. %{count} like
+          other: Like button. %{count} likes
     events:
       budgets:
         budget_published:
@@ -390,3 +430,6 @@ it:
       projects_count: Progetti
   index:
     confirmed_orders_count: Computo dei voti
+  errors:
+    messages:
+      cannot_have_comments: non si possono mostrare commenti

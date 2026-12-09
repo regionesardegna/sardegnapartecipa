@@ -120,6 +120,21 @@ it:
               hybrid: Ibrido
               in_person: Fisiche
               online: Online
+        accepted_at_not_null:
+          label: Accettato
+          values:
+            'false': Non accettato
+            'true': Accettato
+        rejected_at_not_null:
+          label: Respinto
+          values:
+            'false': Non respinto
+            'true': Respinto
+        sent_at_not_null:
+          label: Inviato
+          values:
+            'false': Non inviato
+            'true': Inviato
       meeting_copies:
         create:
           error: C'é stato un errore nella duplicazione di questo incontro.
@@ -132,6 +147,7 @@ it:
         actions:
           comment: Commenta
           join: Iscriviti
+          reply_poll: Rispondi al sondaggio
         name: Incontro
         settings:
           global:
@@ -205,7 +221,7 @@ it:
       badges:
         attended_meetings:
           conditions:
-            - Registrati agli incontri a cui vuoi partecipare
+          - Registrati agli incontri a cui vuoi partecipare
           description: Questo badge è concesso quando si partecipano a numerosi incontri in presenza.
           description_another: Questo utente ha partecipato a %{score} incontri.
           description_own: Hai partecipato a %{score} incontri.
@@ -284,15 +300,9 @@ it:
             non_user: Utente non esistente
             select_user: Seleziona utente
           index:
-            filter:
-              accepted: Accettato
-              all: Tutte
-              rejected: Respinto
-              sent: Inviato
             invite_attendee: Invita il partecipante
             invites: Inviti
             registrations_disabled: Non puoi invitare una persona a presenziare alla incontro perché le registrazioni sono disabilitate.
-            search: Cerca
         meeting_closes:
           edit:
             close: Chiudi
@@ -377,6 +387,13 @@ it:
           validate_registration_code:
             invalid: This registration code is invalid.
             success: Codice di iscrizione convalidato correttamente.
+        poll:
+          form:
+            announcement_html:
+            - Quando una domanda riceve risposte o viene pubblicata/chiusa, non può più essere modificata.
+            - You can add a question at any time.
+            - The poll will be closed when the results of all created questions have been published.
+            - Visit the <a href='%{admin_link}'>poll administration page</a> to send questions and publish results.
       admin_log:
         invite:
           create: "%{user_name} invitato %{attendee_name} a partecipare a %{resource_name} incontri nello spazio %{space_name}"
@@ -439,9 +456,7 @@ it:
         new_meeting: 'Nuovo incontro:'
       layouts:
         live_event:
-          administrate: Administrate
           close: chiudi
-          questions: Domande
       mailer:
         invite_join_meeting_mailer:
           invite:
@@ -522,6 +537,8 @@ it:
           edit_close_meeting: Modifica il verbale dell'incontro
           edit_meeting: Modifica l'incontro
           join_meeting: Partecipa all'incontro
+          reply_poll: Rispondi al sondaggio
+          view_poll: Visualizza sondaggio
         meetings:
           no_meetings_warning: Nessun incontro corrisponde ai criteri di ricerca o non ci sono incontri in programma.
           upcoming_meetings_warning: Attualmente non vi sono incontri in programma, ma qui puoi trovare elencati tutti i incontri effettuati in passato.
@@ -554,7 +571,7 @@ it:
             other: "%{count} slot rimanenti"
           visit_finished: Visualizza l'incontro passato
           withdraw_btn_hint: Puoi ritirare il tuo incontro se cambi idea. L'incontro non verrà eliminato, ma apparirà nell'elenco degli incontri ritirati.
-          withdraw_confirmation_html: Sei sicuro di voler ritirare questo incontro?<br><br><strong>Questa azione non può essere annullata!</strong>     
+          withdraw_confirmation_html: Sei sicuro di voler ritirare questo incontro?<br><br><strong>Questa azione non può essere annullata!</strong>
           withdraw_meeting: Ritira incontro
         update:
           invalid: Si è verificato un errore durante l'aggiornamento dell'incontro.
@@ -583,10 +600,11 @@ it:
         questions:
           closed_question:
             question_results: Risultati della domanda
+            announcement: Le risposte alla domanda sono state chiuse.
+            question: Domanda
           index:
             empty_questions: Durante questa incontro, alcune domande saranno inviate e sarete in grado di rispondere. Verranno visualizzate qui.
           index_admin:
-            admin_dashboard: Pannello di amministrazione
             edit: Modifica nella dashboard
             question: Domanda
             received_answer: risposta ricevuta
@@ -594,11 +612,23 @@ it:
             results: Risultati
             send: Invia
             sent: Inviato
+            statuses:
+              closed: Risultati inviati (chiusi)
+              published: Inviato (aperto)
+              unpublished: In attesa di essere inviato
           published_question:
             max_choices_alert: Sono state selezionate troppe opzioni
             question: Domanda
             question_replied: Domanda risposta
             reply_question: Rispondi alla domanda
+        answers:
+          index:
+            administrate: Amministra
+            title: Sondaggio
+          index_admin:
+            back_to_meeting: Torna all'incontro
+            title: Amministra sondaggio
+            view_poll: Visualizza sondaggio
       public_participants_list:
         attending_organizations: Organizzazioni
         attending_participants: Partecipanti presenti
