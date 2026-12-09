@@ -9,6 +9,15 @@ it:
         location: Luogo
         phone_number: Numero di telefono
         postal_code: Codice postale
+        personal_name: Nome e cognome
+        statutory_representative_email: Email del rappresentante legale
+        underage: Minorenne
+    errors:
+      models:
+        user:
+          attributes:
+            date_of_birth:
+              underage: non valida. Se sei minorenne, devi ottenere l'autorizzazione dei genitori
   decidim:
     admin:
       actions:
@@ -74,3 +83,38 @@ it:
         signup:
           legend: Informazioni personali aggiuntive
           underage: Ho meno di %{limit} anni e accetto di ottenere un'autorizzazione dei genitori
+          country_help: ''
+          date_of_birth_help: ''
+          gender_help: ''
+          personal_name_help: ''
+          phone_number_help: ''
+          postal_code_help: ''
+          statutory_representative_email_help: ''
+          underage_help: ''
+          location_help: ''
+          surname_help: ''
+          underage_limit_help: ''
+          phone_number_pattern_help: ''
+          pattern_help: ''
+      profile_form:
+        country_help: ''
+        date_of_birth_help: ''
+        gender_help: ''
+        personal_name_help: ''
+        phone_number_help: ''
+        postal_code_help: ''
+        statutory_representative_email_help: ''
+        underage_help: ''
+        location_help: ''
+        surname_help: ''
+        underage_limit_help: ''
+        phone_number_pattern_help: ''
+        pattern_help: ''
+    statutory_representative:
+      inform:
+        body: |
+          Ciao,
+          sei stato designato come rappresentante legale di %{name} per la sua registrazione su %{organization}.
+          Cordiali saluti,
+          il team di %{organization}
+        subject: Sei stato designato come rappresentante legale
