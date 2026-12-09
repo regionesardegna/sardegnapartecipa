@@ -589,6 +589,10 @@ it:
         users: Partecipanti
         authorization_revocation:
           no_data: Nessun dato
+          destroy:
+            confirm: La revoca delle autorizzazioni precedenti alla data selezionata non può essere annullata. Sei sicuro di voler continuare?
+            confirm_all: La revoca di tutte le autorizzazioni non può essere annullata. Sei sicuro di voler continuare?
+          destroy_nok: Si è verificato un problema durante la revoca delle autorizzazioni.
       metrics:
         metrics:
           see_more_metrics: Visualizza Ulteriori Dettagli

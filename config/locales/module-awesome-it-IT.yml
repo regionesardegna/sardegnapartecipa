@@ -131,6 +131,7 @@ it:
           index:
             decidim-assemblies: Assemblee
             decidim-participatory_processes: Processi partecipativi
+            decidim-conferences: Dal modulo Conferenze
         menu:
           maintenance:
             maintenance: Manutenzione
@@ -144,10 +145,19 @@ it:
             sure_to_remove: Se sicuro di voler rimuoverlo?
             delete: Cancella
             title: 'Limita l''accesso con:'
+            force_authorizations_html: |
+              Definisci i gruppi di verifica. Ciascun gruppo può richiedere che gli utenti siano verificati
+              tramite uno o più metodi per accedere ad aree specifiche della piattaforma.
+            help: Puoi definire gruppi di metodi di autorizzazione e limitare l'accesso in base a essi.
           form_scoped_admin_styles:
             new: Nuovo stile d'ambito per Amministratori
+            delete: Elimina
+            remove: Rimuovi questo riquadro CSS
+            sure_to_remove: Sei sicuro di voler eliminare questo riquadro CSS?
           form_proposal_private_custom_fields:
             new: Nuovo campo privato custom per proposte
+            remove: Rimuovi questo riquadro "campi personalizzati privati"
+            sure_to_remove: Sei sicuro di voler eliminare questo riquadro di campi privati?
           form:
             additional_proposal_sortings:
               enable_all: Abilita tutte le opzioni di ordinamento aggiuntive
@@ -166,6 +176,16 @@ it:
               verifications_html: |
                 Qui puoi inserire ulteriori restrizioni di accesso agli spazi partecipativi o ai componenti per obbligare gli utenti a essere verificati prima di accedere a determinate sezioni (ad esempio per prevenire lo spam).
                 Le restrizioni si applicano a tutti gli utenti, ma gli amministratori avranno sempre accesso al pannello /admin.
+              hashcash_i18n_key: 'Puoi personalizzare il testo mostrato agli utenti nei pulsanti di invio di accesso/registrazione tramite la chiave i18n: %{key}'
+              hashcash_login: |
+                Proteggi le applicazioni Rails da bot e attacchi brute force senza infastidire gli utenti umani.
+                Hashcash è un sistema proof-of-work che richiede agli utenti di risolvere un calcolo computazionale (eseguito automaticamente dal browser) prima di poter effettuare l'accesso.
+              hashcash_login_bits: Questo parametro definisce il numero di bit che l'algoritmo Hashcash utilizzerà per generare la proof-of-work. Si consiglia di usare un valore compreso tra 16 (facile) e 30 (estremamente difficile) bit. Il valore predefinito per i moduli di accesso è %{bits} bit.
+              hashcash_signup: |
+                Proteggi le applicazioni Rails da bot e attacchi brute force senza infastidire gli utenti umani.
+                Hashcash è un sistema proof-of-work che richiede agli utenti di risolvere un calcolo computazionale (eseguito automaticamente dal browser) prima di poter effettuare la registrazione.
+              hashcash_signup_bits: Questo parametro definisce il numero di bit che l'algoritmo Hashcash utilizzerà per generare la proof-of-work. Si consiglia di usare un valore compreso tra 16 (facile) e 30 (estremamente difficile) bit. Il valore predefinito per i moduli di registrazione è %{bits} bit.
+              user_timezone: Aggiungerà un menu a discesa nel profilo utente per impostare il fuso orario, che verrà utilizzato per mostrare date e orari nell'ora locale dell'utente.
           form_scoped_styles:
             new: Nuovo
           title:
@@ -173,9 +193,20 @@ it:
             proposal_private_custom_fields: Campi personalizzati privati
             scoped_admin_styles: Stili personalizzati (Admin)
             verifications: Verifiche
+            scoped_styles: 'Stili personalizzati: frontend pubblico'
+          anonymous: Utenti non autenticati
+          create_force_authorization:
+            error: Errore durante la creazione di un nuovo gruppo di autorizzazione! %{error}
+            success: Gruppo di autorizzazione %{key} creato con successo
+          destroy_force_authorization:
+            error: Errore durante la rimozione del gruppo di autorizzazione! %{error}
+            success: Gruppo di autorizzazione %{key} rimosso con successo
+          force_authorizations: Gruppi di autorizzazione
+          user_logged_in: Utenti autenticati
         hashcash:
           filters:
             ip_addresses: Indirizzi IP
+            stamps: Visualizza timbri Hashcash
           index:
             bits: Bits
             created_at: Creato a
@@ -186,6 +217,11 @@ it:
             ip_address: Indirizzo IP
             no_data: Nessun timbro Hashcash trovato
             request_path: Percorso della richiesta
+          ip_addresses:
+            help_html: Questa pagina elenca tutti gli indirizzi IP rilevati nel sistema ordinati per numero di timbri Hashcash generati. <br><br> Ogni timbro corrisponde a un'azione di accesso o registrazione da parte di un utente. Puoi utilizzare queste informazioni per rilevare attività sospette.
+            ip_address: Indirizzo IP
+            no_data: Nessun indirizzo IP trovato
+            stamps: Timbri Hashcash
         private_data:
           private_data:
             help_html: |
@@ -207,8 +243,19 @@ it:
               <br>
               Sì, non puoi eliminare i dati privati se l'ultimo aggiornamento è avvenuto meno di %{time_ago} fa. Puoi modificare questa configurazione nel file initializer.
             no_data: Non sono stati trovati dati privati più vecchi di %{time_ago}
+            component: Spazio / Componente
+            confirm_delete: Sei sicuro di voler eliminare tutti i dati privati per questa risorsa? Questa operazione non può essere annullata.
+            delete: Elimina tutto
+            destroying: I dati privati per %{title} sono stati contrassegnati per l'eliminazione. Ricontrolla tra qualche minuto.
+            done: Fatto
+            items_count: Totale interessati
+            last_date: Ultimo aggiornamento
+            not_destroyable: Questa risorsa non può essere ancora eliminata
+            removing: Eliminazione in corso...
+            time_ago: "%{time} fa"
         visibility:
           info_html: Informazioni
+          restricted_html: Questo spazio utilizza restrizioni di accesso aggiuntive con %{awesome_link}.
         scoped_styles:
           menu:
             title: Stili d'ambito
@@ -219,6 +266,10 @@ it:
           menu:
             title: Campi personalizzati per le proposte
           proposal_private_custom_fields: Campi personalizzati per le proposte private
+          private_body: Corpo privato
+          private_data_last_remove: Questi dati sono stati eliminati %{time_ago} fa.
+          private_data_last_update: Questi dati sono stati aggiornati l'ultima volta %{time_ago} fa.
+          remove_private_data: "\U0001F449 Potresti volerlo rimuovere"
         menu_hacks:
           index:
             mobile_menu:
@@ -229,6 +280,27 @@ it:
           authorizations: Autorizzazioni
           verification_modal:
             close: Chiudi
+            authorizations_for: Autorizzazioni per %{user}
+        admin_authorizations:
+          authorization:
+            confirm_destroy: Sei sicuro di voler eliminare questa autorizzazione? Ciò potrebbe influire sull'accesso dell'utente alla piattaforma.
+            destroy: Elimina
+            granted_at: Concessa il %{date}
+            metadata: Contiene metadati? %{metadata}
+          authorization_destroyed: Autorizzazione eliminata con successo.
+          authorization_not_destroyed: Impossibile eliminare l'autorizzazione!
+          authorization_transferred: 'Attenzione: si è verificato un conflitto di verifica e l''autorizzazione è stata trasferita a %{user}'
+          conflict: Esiste un conflitto con un'autorizzazione già presente
+          conflict_help_html: "Devi risolvere il conflitto con l'utente %{user} prima di poter autorizzare l'utente con questa autorizzazione.\n<br><br>\nUn conflitto di verifica si verifica quando un altro utente possiede gli stessi dati dell'utente che stai cercando di autorizzare. \nPuoi risolvere questo conflitto rimuovendo l'autorizzazione in conflitto dall'altro utente oppure utilizzando dati diversi per questo utente.\n"
+          edit:
+            authorize: Autorizza %{user} con %{name}
+            do_it_if_sure: Esegui questa operazione solo se sei sicuro che l'utente possieda questa autorizzazione.
+            force_verification: Forza la verifica con i dati attuali
+            force_verification_help: La verifica non è riuscita, ma puoi forzarla se sei sicuro che l'utente possieda questa autorizzazione.
+            force_verification_reason: 'Indica il motivo per cui forzi la verifica:'
+            warning: 'Attenzione: forzando questa autorizzazione, sovrascriverai lo stato di autorizzazione attuale dell''utente.'
+          user_authorized: "%{user} autorizzato con successo con %{name}"
+          user_not_authorized: Impossibile autorizzare %{user} con %{name}
       config:
         intergram:
           auto_no_response: Sembra che nessuno sia a disposizione per rispondere in questo momento. Vi prego di dirci come possiamo contattarvi e torneremo a voi il prima possibile.
@@ -340,6 +412,7 @@ it:
           verify_with_all_these_options: 'Ti preghiamo di verificarti con tutti questi metodi prima di poter accedere alla piattaforma:'
           verify_with_any_of_these_options: 'Ti preghiamo di verificarti con almeno una di queste opzioni prima di poter accedere alla piattaforma:'
           verify_with_method: Verifica con %{name}
+          authorization_options_invalid: Purtroppo, sebbene tu possieda questa autorizzazione, i dati utilizzati per verificarti non sono validi in questo contesto.
       session:
         authorization_is_required: Per partecipare a questa piattaforma, è necessario autorizzare il proprio account con un'autorizzazione valida (%{authorizations}).
       system:

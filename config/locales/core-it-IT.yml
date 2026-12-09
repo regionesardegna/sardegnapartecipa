@@ -45,14 +45,41 @@ it:
         personal_url: Pagina personale
         remove_avatar: Rimuovi avatar
         tos_agreement: Condizioni contrattuali di servizio
+        statutory_representative_email: Email del rappresentante legale
+        underage: Minorenne
       user_group:
         avatar: Immagine del profilo
+      authorization:
+        verification_attachment: Allegato di verifica
+      config:
+        authorization_options_form: Opzioni di autorizzazione
+        hashcash_login: Abilita la protezione anti-bot Hashcash per gli utenti esistenti (accesso)
+        hashcash_login_bits: Numero di bit per l'algoritmo Hashcash (accesso)
+        hashcash_signup: Abilita la protezione anti-bot Hashcash per i nuovi utenti (registrazione)
+        hashcash_signup_bits: Numero di bit per l'algoritmo Hashcash (registrazione)
+      confirmation:
+        verification_code: Codice di verifica
+      constraint:
+        application_context: Solo per
+      dummy:
+        image: Immagine
+      dummy_attribute: Attributo di esempio
+      mobile_phone:
+        mobile_phone_number: Numero di cellulare
+      participatory_process:
+        copy_landing_page_blocks: Duplica i blocchi della pagina iniziale
     errors:
       models:
         user:
           attributes:
             nickname:
               format: Il nickname deve essere minuscolo e non contenere spazi
+            date_of_birth:
+              underage: non valida. Se sei minorenne, devi ottenere l'autorizzazione dei genitori
+        census_data:
+          attributes:
+            file:
+              malformed: File di importazione non valido; leggi attentamente le istruzioni e assicurati che il file abbia codifica UTF-8.
     models:
       decidim/attachment_created_event: Allegato
       decidim/component_published_event: Componente attivo
@@ -95,6 +122,14 @@ it:
       decidim/user_group:
         one: Gruppo di utenti
         other: Gruppi di utenti
+    errors:
+      models:
+        doorkeeper/application:
+          attributes:
+            redirect_uri:
+              unspecified_scheme: deve specificare uno schema.
+            scopes:
+              not_match_configured: non corrisponde a quelli configurati sul server.
   booleans:
     'false': 'No'
     'true': Si
@@ -438,6 +473,31 @@ it:
           help:
           - Testo informativo o di aiuto per questo metodo di verifica.
           - Testo informativo o di aiuto per questo metodo di verifica.
+        another_dummy_authorization_handler:
+          help:
+          - Un gestore di autorizzazione di esempio per consentire agli sviluppatori di comprendere il funzionamento di una semplice verifica.
+          - È rivolto agli sviluppatori affinché possano capire come implementare il proprio sistema di verifica.
+          - Ottieni la verifica inserendo un numero di passaporto che inizia con "A".
+        csv_census:
+          help:
+          - Gli amministratori caricano un file CSV con gli indirizzi email dei partecipanti ammessi.
+          - Solo i partecipanti con un indirizzo email presente nel file CSV possono essere verificati.
+        dummy_authorization_handler:
+          help:
+          - Un gestore di autorizzazione di esempio per consentire agli sviluppatori di comprendere il funzionamento di una semplice verifica.
+          - È rivolto agli sviluppatori affinché possano capire come implementare il proprio sistema di verifica.
+          - Ottieni la verifica inserendo un numero di documento che termina con "X".
+        sms:
+          help:
+          - I partecipanti richiedono l'invio di un codice di verifica sul proprio telefono.
+          - Devono inserire il codice ricevuto per essere verificati.
+          - Se non ricevono il codice, possono richiederlo nuovamente.
+      csv_census:
+        explanation: Ottieni la verifica tramite il censimento dell'organizzazione.
+      id_documents:
+        explanation: Carica i tuoi documenti d'identità affinché possiamo verificare la tua identità.
+      postal_letter:
+        explanation: Ti invieremo una lettera postale con un codice che dovrai inserire per verificare il tuo indirizzo.
     authorization_modals:
       content:
         expired:
@@ -514,6 +574,12 @@ it:
             resources_permissions_enabled: Permessi di risorse abilitati
             scope_id: Ambito
             scopes_enabled: Ambiti abilitati
+            guided: Campo guidato
+            guided_help: Testo di aiuto
+            guided_readonly: Campo disabilitato
+            guided_rich: Campo avanzato guidato
+            guided_rich_help_html: Testo di <strong>aiuto</strong> HTML
+            guided_rich_readonly_html: Testo di <strong>aiuto</strong> HTML per campo disabilitato
           step:
             amendment_creation_enabled: Creazione di emendamenti abilitata
             amendment_promotion_enabled: Promozione dell'emendamento abilitata
@@ -525,6 +591,11 @@ it:
             dummy_step_translatable_text: Testo traducibile Dummy
       pagination:
         page_title: "%{component_name} - Pagina %{current_page} di %{total_pages}"
+      proposals:
+        settings:
+          global:
+            limit_pending_amendments: Consenti un solo emendamento in sospeso per ciascuna proposta.
+            sort_orders_enabled: Tipi di ordinamento abilitati
     contact: Contatto
     content_blocks:
       announcement:
@@ -771,6 +842,23 @@ it:
           email_intro: Participant %{name} (%{nickname}) has been officialized.
           email_outro: You have received this notification because you are an administrator of the organization.
           notification_title: Participant %{name} (%{nickname}) has been officialized.
+      debates:
+        create_debate_event:
+          space_followers:
+            email_intro: |-
+              Ciao,
+              è stato creato un nuovo dibattito "%{resource_title}" nello spazio partecipativo %{participatory_space_title}; dai un'occhiata e partecipa:
+            email_outro: Hai ricevuto questa notifica perché segui lo spazio partecipativo %{participatory_space_title}. Puoi smettere di ricevere notifiche seguendo il link precedente.
+            email_subject: Nuovo dibattito "%{resource_title}" in %{participatory_space_title}
+            notification_title: Il dibattito <a href="%{resource_path}">%{resource_title}</a> è stato creato in <a href="%{participatory_space_url}">%{participatory_space_title}</a>.
+        creation_enabled:
+          notification_title: Ora puoi avviare <a href="%{resource_path}">nuovi dibattiti</a> in <a href="%{participatory_space_url}">%{participatory_space_title}</a>.
+      verifications:
+        verify_with_managed_user:
+          email_intro: Il partecipante <a href="%{resource_url}">%{resource_title}</a> ha tentato di verificarsi utilizzando i dati di un altro partecipante (<a href="%{managed_user_url}">%{managed_user_name}</a>).
+          email_outro: Controlla l'<a href="%{conflicts_url}">elenco dei conflitti di verifica</a> e contatta il partecipante per verificarne i dati e risolvere il problema.
+          email_subject: Tentativo di verifica non riuscito rispetto a un altro partecipante
+          notification_title: Il partecipante <a href="%{resource_path}">%{resource_title}</a> ha tentato di verificarsi utilizzando i dati di un altro partecipante (<a href="%{managed_user_path}">%{managed_user_name}</a>).
     export_mailer:
       download_your_data_export:
         click_button: 'Clicca sul link per scaricare i tuoi dati.<br/>Il file sarà disponibile fino a %{date}.<br/>Avrai bisogno di <a href="https://www.7-zip.org/">7-Zip</a> (per Windows), <a href="https://www.keka.io/en/">Keka</a> (per MacOS) o <a href="https://peazip.github.io">PeaZip</a> (per Linux) per aprirlo. Password: %{password}'
@@ -879,6 +967,10 @@ it:
           how: Come puoi guadagnarlo
           page_description: I badge sono riconoscimenti delle azioni dei partecipanti e dei progressi nella piattaforma. Quando inizi a scoprire, partecipare e interagire nella piattaforma, guadagnerai badge diversi. Ecco la lista dei badge e alcuni modi per guadagnarli.
           title: Badge
+        commented_debates:
+          unearned_own: Non hai ancora partecipato ad alcun dibattito.
+        test:
+          unearned_another: Questo partecipante non ha ancora creato alcun test.
       description: I badge sono riconoscimenti delle azioni dei partecipanti e dei progressi nella piattaforma. Quando inizi a scoprire, partecipare e interagire nella piattaforma, guadagnerai badge diversi.
       level: Livello %{level}
       reached_top: Hai raggiunto il livello più alto per questo badge.
@@ -1332,6 +1424,10 @@ it:
         report_html: <p>Il seguente <a href="%{url}">contenuto</a> è stato segnalato.</p>
         see_report: Vedi rapporto
         subject: Un contenuto è stato denunciato
+      hidden_automatically:
+        participatory_space: Spazio partecipativo
+      hidden_manually:
+        participatory_space: Spazio partecipativo
     reports:
       create:
         error: Si è verificato un un errore. Ti preghiamo di riprovare.
@@ -1528,6 +1624,122 @@ it:
       wizard_header:
         see_steps: vedi passi
         step_of: Passo %{current_step} di %{total_steps}
+    participatory_process_groups:
+      related_processes:
+        help: Tutti i processi selezionati verranno assegnati a questo gruppo, inclusi quelli già assegnati ad altri gruppi.
+    statutory_representative:
+      inform:
+        body: |
+          Ciao,
+          sei stato designato come rappresentante legale di %{name} per la sua registrazione su %{organization}.
+          Cordiali saluti,
+          il team di %{organization}
+        subject: Sei stato designato come rappresentante legale
+    term_customizer:
+      admin:
+        translations:
+          edit:
+            help_html: <p>Una chiave di traduzione è un riferimento tecnico alla traduzione da modificare. Non è il termine che desideri cambiare, bensì la chiave tecnica che fa riferimento a quella traduzione.</p> <p>Ad esempio, se desideri modificare il termine <em>"Processi"</em> nel menu principale, dovrai usare la chiave <em>"decidim.menu.processes"</em>.</p> <p><a href="https://guides.rubyonrails.org/i18n.html" target="_blank"> Ulteriori informazioni sull'internazionalizzazione in Rails</a>.</p>
+            help_title: Che cos'è una chiave di traduzione?
+            term_help_html: "<p>Il termine personalizzato è la parola finale che desideri far comparire nell'interfaccia utente al posto del termine originale. Ovviamente, il termine personalizzato può variare per ciascuna lingua abilitata.</p>"
+            term_help_title: Che cos'è un termine personalizzato?
+          new:
+            help_html: <p>Una chiave di traduzione è un riferimento tecnico alla traduzione da modificare. Non è il termine che desideri cambiare, bensì la chiave tecnica che fa riferimento a quella traduzione.</p> <p>Ad esempio, se desideri modificare il termine <em>"Processi"</em> nel menu principale, dovrai usare la chiave <em>"decidim.menu.processes"</em>.</p> <p><a href="https://guides.rubyonrails.org/i18n.html" target="_blank"> Ulteriori informazioni sull'internazionalizzazione in Rails</a>.</p>
+            help_title: Che cos'è una chiave di traduzione?
+            term_help_html: "<p>Il termine personalizzato è la parola finale che desideri far comparire nell'interfaccia utente al posto del termine originale. Ovviamente, il termine personalizzato può variare per ciascuna lingua abilitata.</p>"
+            term_help_title: Che cos'è un termine personalizzato?
+        translations_destroys:
+          new:
+            no_records_html: <p class="ml-2 mb-4">Nessuna traduzione disponibile in questo set.</p>
+    verifications:
+      authorizations:
+        create:
+          success: Autorizzazione completata con successo.
+          transferred: 'Abbiamo recuperato i seguenti dati di partecipazione in base alla tua autorizzazione:'
+        destroy:
+          success: Autorizzazione eliminata con successo.
+        index:
+          granted_verification: Verifica concessa
+          introduce_code: Inserisci codice
+          subscribe: Iscriviti
+          unauthorized_methods: Metodi di verifica
+        renew_modal:
+          info_renew: Se desideri aggiornare i dati, procedi con il rinnovo.
+      csv_census:
+        admin:
+          census:
+            create:
+              success: Importati con successo %{count} elementi (%{errors} errori).
+            destroy_all:
+              success: Tutti i dati del censimento sono stati eliminati.
+          destroy:
+            confirm: L'eliminazione dell'intero censimento non può essere annullata. Sei sicuro di voler continuare?
+          index:
+            data: Ci sono %{count} record caricati in totale. L'ultimo caricamento è avvenuto il %{due_date}.
+          new:
+            example: |
+              mario.rossi@esempio.it
+              laura.bianchi@esempio.it
+            info: 'Deve essere un file in formato CSV contenente una sola colonna con l''indirizzo email:'
+            submit: Carica file
+            title: Carica un nuovo censimento
+      id_documents:
+        admin:
+          config:
+            update:
+              success: Configurazione aggiornata con successo.
+          confirmations:
+            create:
+              error: La verifica non corrisponde. Riprova oppure rifiuta la verifica affinché il partecipante possa correggerla.
+              success: Partecipante verificato con successo.
+          offline_confirmations:
+            create:
+              error: La verifica non corrisponde. Riprova oppure chiedi al partecipante di correggerla.
+              success: Partecipante verificato con successo.
+          rejections:
+            create:
+              success: Verifica rifiutata. Al partecipante verrà richiesto di correggere i propri documenti.
+        authorizations:
+          create:
+            error: Si è verificato un problema durante il caricamento del documento.
+            success: Documento caricato con successo.
+          edit:
+            being_reviewed: Stiamo esaminando i tuoi documenti. Sarai verificato a breve.
+            rejection_clarity: Assicurati che le informazioni siano chiaramente visibili nell'immagine caricata.
+            rejection_correctness: Assicurati che le informazioni inserite siano corrette.
+            rejection_notice: Si è verificato un problema con la tua verifica. Riprova.
+          update:
+            error: Si è verificato un problema durante il nuovo caricamento del documento.
+            success: Documento ricaricato con successo.
+        identification_number: Numero di identificazione
+      postal_letter:
+        admin:
+          postages:
+            create:
+              error: Errore durante la marcatura della lettera come inviata.
+              success: Lettera contrassegnata come inviata con successo.
+        authorizations:
+          create:
+            error: Si è verificato un problema con la tua richiesta.
+            success: Grazie! Invieremo un codice di verifica al tuo indirizzo.
+          edit:
+            title: Inserisci il codice di verifica che hai ricevuto.
+            waiting_for_letter: Invieremo presto una lettera al tuo indirizzo con il codice di verifica.
+          update:
+            error: Il codice di verifica inserito non corrisponde al nostro. Controlla nuovamente la lettera che ti abbiamo inviato.
+            success: Congratulazioni. Sei stato verificato con successo.
+      sms:
+        authorizations:
+          create:
+            error: Si è verificato un problema con la tua richiesta.
+            success: Grazie! Abbiamo inviato un SMS al tuo telefono.
+          destroy:
+            success: Codice di verifica reimpostato con successo. Inserisci nuovamente il tuo numero di telefono.
+          edit:
+            resend: Non hai ricevuto il codice di verifica?
+          update:
+            error: Il codice di verifica inserito non corrisponde al nostro. Controlla nuovamente l'SMS che ti abbiamo inviato.
+            success: Congratulazioni. Sei stato verificato con successo.
   devise:
     confirmations:
       confirmed: Il tuo indirizzo email è stato confermato con successo.
@@ -1666,6 +1878,42 @@ it:
   doorkeeper:
     scopes:
       public: Le tue informazioni pubbliche.
+    applications:
+      help:
+        blank_redirect_uri: Lascia vuoto se hai configurato il provider per utilizzare Client Credentials, Resource Owner Password Credentials o qualsiasi altro grant type che non richiede un URI di reindirizzamento.
+        confidential: L'applicazione verrà utilizzata in contesti in cui il client secret può essere mantenuto riservato. Le app mobili native e le Single Page App sono considerate non confidenziali.
+      index:
+        actions: Azioni
+        confidential: Confidenziale?
+        confidentiality:
+          'yes': Sì
+      show:
+        confidential: 'Confidenziale:'
+        not_defined: Non definito
+        secret_hashed: Secret con hash
+    authorizations:
+      form_post:
+        title: Invia questo modulo
+    errors:
+      messages:
+        admin_authenticator_not_configured: L'accesso al pannello di amministrazione è vietato perché Doorkeeper.configure.admin_authenticator non è configurato.
+        forbidden_token:
+          missing_scope: L'accesso a questa risorsa richiede lo scope "%{oauth_scopes}".
+        invalid_code_challenge_method:
+          one: Il parametro code_challenge_method deve essere %{challenge_methods}.
+          other: Il parametro code_challenge_method deve essere uno tra %{challenge_methods}.
+          zero: Il server di autorizzazione non supporta PKCE poiché non ci sono valori accettati per code_challenge_method.
+        invalid_request:
+          invalid_code_challenge: È richiesto il code challenge.
+          missing_param: 'Parametro obbligatorio mancante: %{value}.'
+          multiple_client_auth_methods: La richiesta utilizza più di un meccanismo per autenticare il client.
+          request_not_authorized: La richiesta deve essere autorizzata. Un parametro necessario per autorizzare la richiesta è mancante o non valido.
+          unknown: La richiesta è priva di un parametro obbligatorio, include un valore di parametro non supportato oppure non è valida.
+        revoke:
+          unauthorized: Non sei autorizzato a revocare questo token
+        unsupported_response_mode: Il server di autorizzazione non supporta questa modalità di risposta.
+    pre_authorization:
+      status: Pre-autorizzazione
   editor:
     extensions:
       image:
@@ -1756,6 +2004,24 @@ it:
       too_much_caps: contiene troppe lettere maiuscole (oltre il 25% del testo)
       too_short: è troppo breve (minimo %{count} caratteri)
       url_format: Il formato di questo URL non è corretto
+      excluded_file_content_types: il file non può essere %{types}
+      file_size_is_greater_than: la dimensione del file deve essere maggiore di %{count}
+      file_size_is_greater_than_or_equal_to: la dimensione del file deve essere maggiore o uguale a %{count}
+      file_size_is_in: la dimensione del file deve essere compresa tra %{min} e %{max}
+      file_size_is_less_than: la dimensione del file deve essere inferiore a %{count}
+      in: deve essere compreso in %{count}
+    connection_refused: |
+      Ops! Impossibile connettersi al middleware Web Console.
+      Assicurati che sia in esecuzione un server di sviluppo Rails.
+    unacceptable_request: 'Nell''intestazione Accept è prevista una versione supportata.
+
+      '
+    unavailable_session: |
+      La sessione %{id} non è più disponibile in memoria.
+
+      Se stai eseguendo l'applicazione su un server multi-processo (come Unicorn o Puma), il processo
+      che ha gestito questa richiesta non conserva %{id} in memoria. Valuta di ridurre a uno (1)
+      il numero di processi/worker oppure di utilizzare un server diverso in sviluppo.
   forms:
     correct_errors: Ci sono errori nel modulo, correggili per continuare.
     length_validator:
@@ -1970,3 +2236,172 @@ it:
       previous_title: Vai alla pagina precedente
       title: 'Numero di pagina: '
       truncate: "&hellip;"
+      first: "&laquo; Prima"
+      last: Ultima &raquo;
+  i18n_tasks:
+    cmd:
+      args:
+        desc:
+          locale: Lingua
+          all_locales: Non richiedere che i pattern delle chiavi inizino con una lingua, ma applicali implicitamente a tutte le lingue.
+          config: Sovrascrivi il percorso della configurazione
+          confirm: Conferma automaticamente
+          data_format: 'Formato dati: %{valid_text}.'
+          keep_order: Mantieni l'ordine delle chiavi
+          key_pattern: Filtra per pattern di chiave (es. 'common.*')
+          locale_to_translate_from: Lingua da cui tradurre
+          locales_filter: 'Lingua/e da elaborare. Speciale: base'
+          missing_types: 'Filtra per tipi: %{valid}'
+          nostdin: Non leggere dallo standard input
+          out_format: 'Formato di output: %{valid_text}'
+          pattern_router: 'Usa il pattern router: chiavi spostate secondo la configurazione data.write'
+          strict: Evita di inferire utilizzi dinamici delle chiavi come t("cats.#{cat}.name"). Ha la precedenza sull'impostazione di configurazione, se presente.
+          translation_backend: Backend di traduzione [google, deepl, yandex, openai])
+          value: 'Valore. Interpola: %%{value}, %%{human_key}, %%{key}, %%{default}, %%{value_or_human_key}, %%{value_or_default_or_human_key}'
+        default_text: 'Predefinito: %{value}'
+      desc:
+        add_missing: aggiungi le chiavi mancanti ai dati delle lingue, filtrando opzionalmente con un pattern
+        check_consistent_interpolations: verifica che tutte le traduzioni utilizzino variabili di interpolazione corrette
+        check_normalized: verifica che tutti i dati delle traduzioni siano normalizzati
+        check_prism: verifica che Prism-scanner produca gli stessi risultati (o migliori) del parser predefinito
+        check_reserved_interpolations: verifica che tutte le traduzioni evitino variabili di interpolazione riservate
+        config: mostra la configurazione di i18n-tasks
+        cp: copia le chiavi nei dati delle lingue che corrispondono al pattern indicato
+        data: mostra i dati delle lingue
+        data_merge: unisci i dati delle lingue con gli alberi
+        data_remove: rimuovi dai dati le chiavi presenti nell'albero
+        data_write: sostituisci i dati delle lingue con l'albero
+        eq_base: mostra le traduzioni uguali al valore base
+        find: mostra dove le chiavi sono utilizzate nel codice
+        gem_path: mostra il percorso della gemma
+        health: va tutto bene?
+        irb: avvia una sessione REPL nel contesto di i18n-tasks
+        missing: mostra le traduzioni mancanti, filtrando opzionalmente con un pattern
+        mv: rinomina/unisci le chiavi nei dati delle lingue che corrispondono al pattern indicato
+        normalize: 'normalizza i dati delle traduzioni: ordina e sposta nei file corretti'
+        prune: rimuove dalle lingue non base le chiavi non presenti nella lingua base
+        remove_unused: rimuovi le chiavi inutilizzate
+        rm: rimuovi le chiavi nei dati delle lingue che corrispondono al pattern indicato
+        translate_missing: traduci le chiavi mancanti con Google Translate o DeepL Pro, filtrando opzionalmente con un pattern
+        tree_convert: converti l'albero tra diversi formati
+        tree_filter: filtra l'albero in base al pattern della chiave
+        tree_merge: unisci gli alberi
+        tree_mv_key: rinomina/unisci/rimuovi le chiavi corrispondenti al pattern indicato
+        tree_set_value: imposta i valori delle chiavi, filtrando opzionalmente con un pattern
+        tree_subtract: albero A meno le chiavi nell'albero B
+        tree_translate: traduci con Google Translate un albero nelle lingue radice
+        unused: mostra le traduzioni inutilizzate
+      encourage:
+      - Ottimo lavoro!
+      - Ben fatto!
+      - Perfetto!
+      enum_list_opt:
+        invalid: "%{invalid} non è incluso in: %{valid}."
+      enum_opt:
+        invalid: "%{invalid} non è uno tra: %{valid}."
+      errors:
+        invalid_backend: 'Backend non valido: %{invalid}. Deve essere uno tra %{valid}.'
+        invalid_format: 'formato non valido: %{invalid}. Validi: %{valid}.'
+        invalid_locale: 'lingua non valida: %{invalid}'
+        invalid_missing_type:
+          one: 'tipo non valido: %{invalid}. Validi: %{valid}.'
+          other: 'tipi sconosciuti: %{invalid}. Validi: %{valid}.'
+        pass_forest: passa l'albero delle lingue
+    add_missing:
+      added:
+        one: Aggiunta %{count} chiave
+        other: Aggiunte %{count} chiavi
+    common:
+      continue_q: Continuare?
+      key: Chiave
+      locale: Lingua
+      n_more: altri %{count}
+      value: Valore
+    data_stats:
+      text: contiene %{key_count} chiavi in %{locale_count} lingue. In media, i valori sono lunghi %{value_chars_avg} caratteri, le chiavi hanno %{key_segments_avg} segmenti e ogni lingua ha %{per_locale_avg} chiavi.
+      text_single_locale: contiene %{key_count} chiavi in totale. In media, i valori sono lunghi %{value_chars_avg} caratteri e le chiavi hanno %{key_segments_avg} segmenti.
+      title: Albero (%{locales})
+    deepl_translate:
+      errors:
+        no_api_key: Configura la chiave API di DeepL Pro tramite la variabile d'ambiente DEEPL_AUTH_KEY oppure translation.deepl_api_key in config/i18n-tasks.yml. Ottieni la chiave su https://www.deepl.com/pro.
+        no_results: DeepL non ha restituito alcun risultato.
+        specific_target_missing: Devi fornire una variante specifica per la lingua di destinazione indicata, ad es. en-us invece di en.
+    google_translate:
+      errors:
+        no_api_key: Imposta la chiave API di Google tramite la variabile d'ambiente GOOGLE_TRANSLATE_API_KEY oppure translation.google_translate_api_key in config/i18n-tasks.yml. Ottieni la chiave su https://code.google.com/apis/console.
+        no_results: Google Translate non ha restituito alcun risultato. Assicurati che i dati di fatturazione siano configurati su https://code.google.com/apis/console.
+    health:
+      no_keys_detected: Nessuna chiave rilevata. Controlla data.read in config/i18n-tasks.yml.
+    inconsistent_interpolations:
+      none: Nessuna interpolazione incoerente trovata.
+    missing:
+      details_title: Valore in altre lingue o nella sorgente
+      none: Non ci sono traduzioni mancanti.
+    openai_translate:
+      errors:
+        no_api_key: Imposta la chiave API di OpenAI tramite la variabile d'ambiente OPENAI_API_KEY oppure translation.openai_api_key in config/i18n-tasks.yml. Ottieni la chiave su https://openai.com/.
+        no_results: OpenAI non ha restituito alcun risultato.
+    prune:
+      count:
+        one: "%{count} chiave da rimuovere in %{locales}."
+        other: "%{count} chiavi da rimuovere in %{locales}."
+        zero: Nessuna chiave da rimuovere.
+      pruned:
+        one: "%{count} chiave rimossa da %{locales}."
+        other: "%{count} chiavi rimosse da %{locales}."
+      title: Rimozione delle chiavi in %{locales} non presenti in %{base_locale}
+    remove_unused:
+      confirm:
+        one: "%{count} traduzione verrà rimossa da %{locales}."
+        other: "%{count} traduzioni verranno rimosse da %{locales}."
+      noop: Nessuna chiave inutilizzata da rimuovere
+      removed: Rimosse %{count} chiavi
+    reserved_interpolations:
+      details_title: Chiavi di interpolazione riservate
+      none: Nessuna interpolazione riservata trovata.
+    translate_missing:
+      translated: Tradotte %{count} chiavi
+    unused:
+      none: Ogni traduzione è in uso.
+    usages:
+      none: Nessun utilizzo delle chiavi trovato.
+    watsonx_translate:
+      errors:
+        no_api_key: Imposta la chiave API di watsonx tramite la variabile d'ambiente WATSONX_API_KEY oppure translation.watsonx_api_key in config/i18n-tasks.yml. Ottieni la chiave su https://www.ibm.com/products/watsonx-ai.
+        no_project_id: Imposta l'ID progetto di watsonx tramite la variabile d'ambiente WATSONX_PROJECT_ID oppure translation.watsonx_api_key in config/i18n-tasks.yml. Ottieni la chiave su https://www.ibm.com/products/watsonx-ai.
+        no_results: watsonx non ha restituito alcun risultato.
+    yandex_translate:
+      errors:
+        no_api_key: Imposta la chiave API di Yandex tramite la variabile d'ambiente YANDEX_API_KEY oppure translation.yandex_api_key in config/i18n-tasks.yml. Ottieni la chiave su https://tech.yandex.com/translate.
+        no_results: Yandex non ha restituito alcun risultato.
+  flash:
+    actions:
+      create:
+        notice: "%{resource_name} creato con successo."
+      destroy:
+        alert: Impossibile eliminare %{resource_name}.
+        notice: "%{resource_name} eliminato con successo."
+      update:
+        notice: "%{resource_name} aggiornato con successo."
+  helpers:
+    page_entries_info:
+      entry:
+        one: elemento
+        other: elementi
+        zero: elementi
+      more_pages:
+        display_entries: Visualizzazione di %{entry_name} <b>%{first}–%{last}</b> su <b>%{total}</b> in totale
+      one_page:
+        display_entries:
+          one: Visualizzazione di <b>1</b> %{entry_name}
+          other: Visualizzazione di <b>tutti i %{count}</b> %{entry_name}
+          zero: Nessun %{entry_name} trovato
+  ice_cube:
+    integer:
+      ordinals:
+        '1': "°"
+        '11': "°"
+        '12': "°"
+        '13': "°"
+        '2': "°"
+        '3': "°"

@@ -107,7 +107,7 @@ it:
             selected: Selezionato
             selected_options:
               'no': 'No'
-              'yes': 'Sì'
+              'yes': Sì
             title: Progetti
             update: Modifica
             update_budget_button: Aggiorna il budget del progetto
@@ -121,17 +121,17 @@ it:
           update_budget:
             invalid: 'Questi progetti sono già nello stesso bilancio o i loro budget sono più del massimo consentito: %{projects}.'
             select_a_project: Seleziona un progetto.
-            success: 'Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.'
+            success: Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.
           update_category:
-            invalid: 'Questi progetti avevano già la categoria %{subject_name} %{projects}.'
+            invalid: Questi progetti avevano già la categoria %{subject_name} %{projects}.
             select_a_category: Seleziona una categoria.
             select_a_project: Seleziona un progetto.
-            success: 'Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.'
+            success: Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.
           update_scope:
-            invalid: 'Questi progetti avevano già la categoria %{subject_name} e l''ambito %{projects}.'
+            invalid: Questi progetti avevano già la categoria %{subject_name} e l'ambito %{projects}.
             select_a_project: Seleziona un progetto.
             select_a_scope: Seleziona un ambito.
-            success: 'Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.'
+            success: Progetti aggiornati con successo alla categoria %{subject_name} e ambito %{projects}.
           update_selected:
             invalid:
               selected: 'Questi progetti sono già stati selezionati per l''implementazione: %{projects}.'
@@ -157,7 +157,7 @@ it:
           orders:
             description: Gli utenti riceveranno un'email con link ai budget dove hanno l'ordine in sospeso.
             title:
-              one: Stai per inviare un promemoria email a %{count} utente 
+              one: Stai per inviare un promemoria email a %{count} utente
               other: Stai per inviare un promemoria email a %{count} utenti
       admin_log:
         budget:
@@ -179,7 +179,7 @@ it:
           more_than_one: elimina il tuo voto su %{name} e ricomincia
           only_one: cancella il tuo voto e ricomincia.
         count:
-          one: "Bilancio %{count}"
+          one: Bilancio %{count}
           other: "%{count} budgets"
         empty: Non ci sono ancora bilanci
         finished_message: Hai terminato il processo di votazione. Grazie per aver partecipato!
@@ -212,6 +212,7 @@ it:
             category: Categoria
             id: ID
             title: Titolo
+            map: Mappa
       order_summary_mailer:
         order_summary:
           selected_projects: 'I progetti che hai selezionato sono:'

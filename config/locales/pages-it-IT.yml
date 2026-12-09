@@ -34,3 +34,5 @@ it:
           participate_title: Partecipa ai processi della piattaforma
         sub_hero:
           register_title: Registrati e crea un account
+      show:
+        empty: Non ci sono ancora contenuti in questa pagina.

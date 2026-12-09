@@ -48,6 +48,10 @@ it:
             postal_code:
               description: Questo campo è un campo stringa. Se selezionato l'utente dovrà inserire il codice postale.
               label: Abilita il campo Codice Postale
+            underage:
+              description: Questo campo è un campo booleano. L'utente potrà selezionare se è minorenne
+              label: Abilita il campo per l'autorizzazione dei genitori
+              limit: Imposta il limite di età (es. 18 anni)
           form:
             callout:
               help: Abilita la funzionalità dei campi extra custom.
@@ -69,3 +73,4 @@ it:
       registration_form:
         signup:
           legend: Informazioni personali aggiuntive
+          underage: Ho meno di %{limit} anni e accetto di ottenere un'autorizzazione dei genitori

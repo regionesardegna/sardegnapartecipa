@@ -263,8 +263,10 @@ it:
         active_job_queue:
           decidim_documentation: Documentazione di Decidim
           error: Errore
+          success: La coda ActiveJob è configurata correttamente.
         secret_key:
           success: OK
+          error: 'La chiave segreta non è definita correttamente. Salvala nella variabile d''ambiente SECRET_KEY_BASE e riavvia il server: %{error_extra}'
   layouts:
     decidim:
       system:

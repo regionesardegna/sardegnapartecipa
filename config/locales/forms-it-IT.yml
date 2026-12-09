@@ -196,3 +196,7 @@ it:
         session_token: Identificativo dell'utente
         unregistered: Non registrato
         user_status: Stato utente
+      attachment_link:
+        help_messages:
+        - Sono accettati solo formati URL corretti.
+        - Tieni presente che i link devono essere pubblici affinché tutti i partecipanti possano accedervi.
