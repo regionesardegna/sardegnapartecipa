@@ -12,7 +12,10 @@
 
 require "#{Rails.root}/lib/one_login/ruby_saml/utils.rb"
 require "#{Rails.root}/lib/decidim/spid_cie/response.rb"
+require "#{Rails.root}/lib/decidim/spid/authentication/authenticator.rb"
+require "#{Rails.root}/lib/decidim/spid/tenant.rb"
 require "#{Rails.root}/lib/one_login/ruby_saml/logoutrequest.rb"
+require "#{Rails.root}/lib/ruby-saml/lib/onelogin/ruby-saml/response.rb"
 
 if ENV['SPID_TENANT_NAME'].present?
   Decidim::Spid.configure do |config|

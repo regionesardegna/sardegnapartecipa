@@ -189,8 +189,8 @@ GIT
 
 GIT
   remote: https://github.com/dipartimentofunzionepubblica/decidim-module-spid-cie
-  revision: 9161d98efa9e0d9c7d0fc950404c0f98133bb773
-  branch: release/0.29
+  revision: ee40a9309d772ce4ae350e26d014aade91b2f669
+  branch: mod-log
   specs:
     decidim-spid-cie (0.29.0)
       decidim-core (~> 0.29.0)

@@ -9,7 +9,8 @@ DECIDIM_VERSION = 'release/0.29-stable'
 gem 'decidim', git: 'https://github.com/decidim/decidim', branch: DECIDIM_VERSION
 gem 'decidim-decidim_awesome'
 gem 'decidim-privacy', git: 'https://github.com/dipartimentofunzionepubblica/decidim-module-privacy', branch: 'release/0.29'
-gem 'decidim-spid-cie', git: 'https://github.com/dipartimentofunzionepubblica/decidim-module-spid-cie', branch: 'release/0.29'
+#gem 'decidim-spid-cie', git: 'https://github.com/dipartimentofunzionepubblica/decidim-module-spid-cie', branch: 'release/0.29'
+gem 'decidim-spid-cie', git: 'https://github.com/dipartimentofunzionepubblica/decidim-module-spid-cie', branch: 'mod-log'
 gem 'decidim-templates', git: 'https://github.com/decidim/decidim', branch: DECIDIM_VERSION
 gem 'decidim-term_customizer', git: 'https://github.com/mainio/decidim-module-term_customizer', branch: 'release/0.29-stable'
 gem 'decidim-cache_cleaner'
