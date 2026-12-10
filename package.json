@@ -2,9 +2,9 @@
   "name": "sardegna_partecipa",
   "private": true,
   "dependencies": {
-    "@decidim/browserslist-config": "file:packages/browserslist-config",
-    "@decidim/core": "file:packages/core",
-    "@decidim/webpacker": "file:packages/webpacker",
+    "@decidim/browserslist-config": "0.29.5",
+    "@decidim/core": "0.29.5",
+    "@decidim/webpacker": "0.29.5",
     "@types/babel__core": "7",
     "@types/webpack": "5",
     "codemirror": "^5.65.21",
