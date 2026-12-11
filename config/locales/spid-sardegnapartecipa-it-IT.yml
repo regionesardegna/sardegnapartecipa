@@ -3,9 +3,9 @@ it:
     authorization_handlers:
       sardegnapartecipa_identity:
         name: "SPID"
-        explanation: "Migrazione account decidim verso account SPID"
+        explanation: "Migrazione account decidim verso account SPID, CIE o CNS"
         title: Migrazione account
-        description: Il tuo account Decidim verrà associato al tuo account SPID. Le tue credenziali saranno disattivate e potrai continuare ad accedere con il tuo account SPID.
+        description: Il tuo account Decidim verrà associato al tuo account SPID, CIE o CNS. Le tue credenziali saranno disattivate e potrai continuare ad accedere con il tuo account SPID, CIE, CNS.
     admin:
       filters:
         spid_presence:
@@ -69,7 +69,7 @@ it:
         invitations:
           edit:
             header: Completa la registrazione
-            subtitle: Effettua il login tramite SPID, CIE o CNS
+            subtitle: Effettua il login con AM tramite SPID, CIE o CNS
       omniauth_callbacks:
         failure:
           success_status: "Si è verificato un errore durante il login."
