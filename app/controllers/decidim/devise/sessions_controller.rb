@@ -39,8 +39,11 @@ module Decidim
       end
 
       def destroy
-        current_user.invalidate_all_sessions!
-		Decidim::ActionLogger.log(:logout, current_user,  current_user, nil)
+		if current_user
+          current_user.invalidate_all_sessions!
+          Decidim::ActionLogger.log(:logout, current_user, current_user, nil) unless spid_or_cie_session?
+        end
+		
         if params[:translation_suffix].present?
           super { set_flash_message! :notice, params[:translation_suffix], { scope: "decidim.devise.sessions" } }
         else
@@ -54,6 +57,10 @@ module Decidim
 
       private
 
+	  def spid_or_cie_session?
+        session["decidim-spid.signed_in"].present? || session["decidim-cie.signed_in"].present?
+      end	
+	  
       def check_sign_in_enabled
         redirect_to new_user_session_path unless current_organization.sign_in_enabled?
       end
