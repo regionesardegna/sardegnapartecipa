@@ -1,4 +1,11 @@
 Rails.application.config.to_prepare do
+  
+  Decidim.icons.register(
+    name: "layout-grid-line", 
+    icon: "layout-grid-line", 
+    category: "system", 
+    description: "", 
+    engine: :core) 
   Decidim.icons.register(
     name: "spid-fill", 
     icon: "spid-fill", 

@@ -649,8 +649,8 @@ it:
           select_a_category: Si prega di selezionare una categoria
           send: Inviare
           title: Modifica bozza collaborativa
-        empty: There are no collaborative drafts yet
-        empty_filters: There is no collaborative draft with this criteria
+        empty: Non ci sono ancora bozze collaborative
+        empty_filters: Non ci sono bozze collaborative con questi filtri
         filters:
           all: Tutti
           amendment: Modifiche
