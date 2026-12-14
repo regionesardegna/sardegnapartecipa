@@ -1,0 +1,46 @@
+<%
+  grid_enabled = component_settings.attachments_allowed?
+  view_mode = grid_enabled ? (params[:view] == "list" ? "list" : "grid") : "list"
+%>
+var $proposals = $('#proposals');
+var $orderFilterInput = $('.order_filter');
+var $viewFilterInput = $('.view_filter');
+
+$proposals.html('<%= j(render partial: "proposals", locals: { view_mode: view_mode }).strip.html_safe %>');
+$orderFilterInput.val('<%= j(order.to_s) %>');
+$viewFilterInput.val('<%= j(view_mode) %>');
+
+<% if Decidim::Map.available?(:geocoding, :dynamic) && component_settings.geocoding_enabled? %>
+  var $map = $("#map");
+  var controller = $map.data("map-controller");
+  if (controller) {
+    var markerData = JSON.parse('<%= escape_javascript proposals_data_for_map(@proposals).to_json.html_safe %>');
+    controller.clearMarkers();
+    if (markerData.length > 0) {
+      controller.addMarkers(markerData);
+    }
+  }
+<% end %>
+
+if ($proposals.length) {
+  document.dispatchEvent(new CustomEvent("ajax:loaded", { detail: $proposals[0] }));
+}
+
+$(document).off("click.proposalsOrderGrid").on("click.proposalsOrderGrid", "#proposals .order-by__dropdown a, #proposals [data-order]", function(event) {
+  if (event.isDefaultPrevented()) return;
+
+  var $link = $(this);
+  var orderValue = $link.data("order");
+  if (!orderValue && this.href) {
+    try {
+      orderValue = new URL(this.href, window.location.origin).searchParams.get("order");
+    } catch (e) {}
+  }
+
+  var $form = $(".new_filter");
+  if (orderValue && $form.length) {
+    event.preventDefault();
+    $form.find(".order_filter").val(orderValue);
+    Rails.fire($form[0], "submit");
+  }
+});
