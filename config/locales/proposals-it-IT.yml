@@ -515,6 +515,8 @@ it:
             cancel: Annulla
             change_category: Cambia categoria
             change_scope: Cambia ambito
+            empty: "Non ci sono ancora proposte."
+            empty_filters: "Non ci sono proposte corrispondenti ai filtri selezionati."
             merge: Unisci a uno nuovo
             merge_button: fondersi
             publish: Pubblica
