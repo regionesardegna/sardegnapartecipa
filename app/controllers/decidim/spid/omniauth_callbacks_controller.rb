@@ -106,11 +106,16 @@ module Decidim
           end
 
           if user.active_for_authentication?
+            extra_data = {
+              resource: { title: I18n.t("decidim.admin_log.identity.providers.spid", default: "SPID") },
+              timestamp_utc: Time.now.utc.iso8601(3),
+              saml_transaction_id: session["saml_transaction_id"]
+            }
             if existing_identity
-              Decidim::ActionLogger.log(:login, user, existing_identity, nil)
+              Decidim::ActionLogger.log(:login, user, existing_identity, nil, extra_data)
             else
               i = user.identities.find_by(uid: session["#{session['tenant-spid-name']}-uid"]) rescue nil
-              Decidim::ActionLogger.log(:registration, user, i, nil) if i
+              Decidim::ActionLogger.log(:registration, user, i, nil, extra_data) if i
             end
             sign_in_and_redirect user, verified_email: verified_e, event: :authentication
             set_flash_message :notice, :success, kind: "SPID"

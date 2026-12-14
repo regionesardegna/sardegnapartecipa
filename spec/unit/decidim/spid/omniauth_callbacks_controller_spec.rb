@@ -46,11 +46,15 @@ RSpec.describe Decidim::Spid::OmniauthCallbacksController do
         allow(dispatcher).to receive(:on) { |event, &block| block.call(user) if event == :ok }
         allow(dispatcher).to receive(:sign_in_and_redirect)
         allow(dispatcher).to receive(:set_flash_message)
+        allow(dispatcher).to receive(:session).and_return("tenant-spid-name" => "spid", "spid-uid" => "codice", "saml_transaction_id" => "transazione")
       end
 
       it "registra l'accesso senza versione per un'identità esistente" do
         allow(Decidim::Identity).to receive(:find_by).and_return(identity)
-        expect(Decidim::ActionLogger).to receive(:log).with(:login, user, identity, nil)
+        expect(Decidim::ActionLogger).to receive(:log).with(:login, user, identity, nil, {
+          resource: { title: I18n.t("decidim.admin_log.identity.providers.spid", default: "SPID") },
+          timestamp_utc: match(/Z\z/), saml_transaction_id: "transazione"
+        })
 
         controller.create
       end
@@ -58,8 +62,10 @@ RSpec.describe Decidim::Spid::OmniauthCallbacksController do
       it "registra la nuova identità senza versione" do
         allow(controller).to receive(:session).and_return("tenant-spid-name" => "spid", "spid-uid" => "codice")
         allow(user).to receive(:identities).and_return(double("identità", find_by: identity))
-        allow(dispatcher).to receive(:session).and_return("tenant-spid-name" => "spid", "spid-uid" => "codice")
-        expect(Decidim::ActionLogger).to receive(:log).with(:registration, user, identity, nil)
+        expect(Decidim::ActionLogger).to receive(:log).with(:registration, user, identity, nil, {
+          resource: { title: I18n.t("decidim.admin_log.identity.providers.spid", default: "SPID") },
+          timestamp_utc: match(/Z\z/), saml_transaction_id: "transazione"
+        })
 
         controller.create
       end

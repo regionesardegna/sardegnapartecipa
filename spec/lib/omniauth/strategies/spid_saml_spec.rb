@@ -115,7 +115,7 @@ RSpec.describe OmniAuth::Strategies::SpidSaml do
   describe "gestione della risposta SAML" do
     let(:session_data) { {} }
     let(:settings) { double("impostazioni") }
-    let(:saml_response) { double("risposta", is_valid?: true, name_id: "identificativo", attributes: {}, sessionindex: "indice") }
+    let(:saml_response) { double("risposta", is_valid?: true, name_id: "identificativo", attributes: {}, sessionindex: "indice", in_response_to: nil, response_id: nil) }
 
     before do
       allow(strategy).to receive(:session).and_return(session_data)
@@ -130,6 +130,41 @@ RSpec.describe OmniAuth::Strategies::SpidSaml do
       strategy.send(:handle_response, "risposta", {}, settings)
 
       expect(session_data[:"#{strategy.options.name}-index"]).to eq("indice")
+    end
+
+    it "espone nell'auth hash l'identificativo della risposta e l'indice di sessione" do
+      allow(saml_response).to receive(:in_response_to).and_return("richiesta")
+      session_data["saml_transaction_id"] = "sessione"
+      strategy.send(:handle_response, "risposta", {}, settings)
+
+      expect(strategy.auth_hash.extra.saml_transaction_id).to eq("richiesta")
+      expect(strategy.auth_hash.extra.session_index).to eq("indice")
+    end
+
+    it "usa l'identificativo in sessione quando la risposta non lo contiene" do
+      session_data["saml_transaction_id"] = "sessione"
+      strategy.send(:handle_response, "risposta", {}, settings)
+
+      expect(strategy.auth_hash.extra.saml_transaction_id).to eq("sessione")
+    end
+
+    it "preferisce l'identificativo della risposta ai dati della sessione" do
+      allow(saml_response).to receive(:response_id).and_return("risposta-id")
+      session_data[:"#{strategy.options.name}-params"] = { "uuid" => "richiesta-id" }
+      session_data["saml_transaction_id"] = "sessione"
+
+      strategy.send(:handle_response, "risposta", {}, settings)
+
+      expect(strategy.auth_hash.extra.saml_transaction_id).to eq("risposta-id")
+    end
+
+    it "usa l'identificativo della richiesta prima di quello generico in sessione" do
+      session_data[:"#{strategy.options.name}-params"] = { "uuid" => "richiesta-id" }
+      session_data["saml_transaction_id"] = "sessione"
+
+      strategy.send(:handle_response, "risposta", {}, settings)
+
+      expect(strategy.auth_hash.extra.saml_transaction_id).to eq("richiesta-id")
     end
 
     it "non usa attualmente i parametri della sessione legacy" do

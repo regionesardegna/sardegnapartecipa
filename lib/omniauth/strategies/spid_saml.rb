@@ -192,6 +192,8 @@ module OmniAuth
           @name_id = response.name_id.try(:strip)
           session[:"#{options["name"]}-uid"] = response.attributes[options.uid_attribute] || @name_id
           session[:"#{options["name"]}-index"] = response.sessionindex
+          @session_index = response.sessionindex
+          @saml_transaction_id = response.in_response_to.presence || response.response_id.presence || session[:"#{options["name"]}-params"].try(:[], "uuid") || session["saml_transaction_id"]
           @attributes = response.attributes
           yield if block_given?
         else
