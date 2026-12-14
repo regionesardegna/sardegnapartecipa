@@ -365,7 +365,7 @@ it:
           reason: Motivazione
           success: Il trasferimento è stato completato con successo.
           title: Trasferimento
-        'true': 'Si'
+        'true': Si
         user_name: Utente
       content_blocks:
         create:
@@ -413,12 +413,12 @@ it:
           label: Invito accettato
           values:
             'false': 'No'
-            'true': 'Sì'
+            'true': Sì
         last_sign_in_at_present:
           label: Accesso mai effettuato
           values:
             'false': 'No'
-            'true': 'Sì'
+            'true': Sì
         moderated_users:
           reports_reason_eq:
             label: Motivo della segnalazione
@@ -596,6 +596,12 @@ it:
         static_pages: Pagine
         user_groups: Gruppi
         users: Partecipanti
+        authorization_revocation:
+          destroy:
+            confirm: La revoca delle autorizzazioni precedenti alla data selezionata non può essere annullata. Sei sicuro di voler continuare?
+            confirm_all: La revoca di tutte le autorizzazioni non può essere annullata. Sei sicuro di voler continuare?
+          destroy_nok: Si è verificato un problema durante la revoca delle autorizzazioni.
+          no_data: Nessun partecipante verificato.
       metrics:
         metrics:
           see_more_metrics: Visualizza Ulteriori Dettagli
@@ -1091,6 +1097,23 @@ it:
           last_week: Settimana precedente
           no_users_count_statistics_yet: Non ci sono ancora statistiche per utenti.
           participants: Partecipanti
+      templates:
+        actions:
+          new_template: Nuovo modello
+        apply:
+          success: Modello applicato con successo.
+        copy:
+          success: Modello copiato con successo.
+        create:
+          success: Modello creato con successo.
+        destroy:
+          success: Modello eliminato con successo.
+        fetch:
+          error: Impossibile trovare questo modello. Ricarica la pagina.
+        missing_resource: "(risorsa mancante)"
+        update:
+          error: Si è verificato un problema durante l'aggiornamento di questo modello.
+          success: Modello aggiornato con successo.
     forms:
       errors:
         impersonate_user:

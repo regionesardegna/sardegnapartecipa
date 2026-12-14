@@ -1,0 +1,49 @@
+---
+it:
+  decidim:
+    templates:
+      admin:
+        block_user_templates:
+          edit:
+            title: Modifica modello di messaggio di blocco utente
+          index:
+            confirm_delete: Sei sicuro di voler eliminare questo modello?
+            title: Messaggi di blocco utente
+          new:
+            title: Nuovo modello di messaggio di blocco utente
+          template_chooser:
+            select_template: Seleziona un modello di risposta
+        proposal_answer_templates:
+          edit:
+            title: Modifica modello di risposta alla proposta
+          form:
+            component_constraint_help: Tieni presente che verranno elencati solo gli spazi partecipativi che dispongono di componenti di tipo "proposte".
+            hint1_html: "<strong>%{organization}</strong> verrà sostituito dal nome dell'organizzazione"
+            hint2_html: "<strong>%{name}</strong> verrà sostituito dal nome dell'autore"
+            hint3_html: "<strong>%{admin}</strong> verrà sostituito dal nome dell'amministratore (colui che risponde alla proposta)"
+            hint_html: "<strong>Suggerimento:</strong> puoi utilizzare queste variabili ovunque nel modello di risposta; verranno sostituite al momento dell'utilizzo del modello"
+          index:
+            component_constraint: Aggiungi vincolo
+            confirm_delete: Sei sicuro di voler eliminare questo modello?
+            global_scope: Globale (disponibile ovunque)
+            internal_state: Stato interno
+            title: Risposte alle proposte
+          new:
+            title: Nuovo modello di risposta alla proposta
+          template_chooser:
+            select_template: Seleziona un modello di risposta
+        questionnaire_templates:
+          edit:
+            empty: Non ci sono ancora domande.
+            title: Modifica modello di questionario
+          new:
+            title: Nuovo modello di questionario
+      admin_log:
+        template:
+          create: "%{user_name} ha creato il modello di questionario %{resource_name}"
+          delete: "%{user_name} ha eliminato il modello di questionario %{resource_name}"
+          duplicate: "%{user_name} ha duplicato il modello di questionario %{resource_name}"
+          update: "%{user_name} ha aggiornato il modello di questionario %{resource_name}"
+      template_types:
+        block_user: Messaggi di blocco utente
+        proposal_answer_templates: Risposte alle proposte

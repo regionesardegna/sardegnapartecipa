@@ -1,4 +1,3 @@
-# frozen_string_literal: true
 
 #
 # Copyright (C) 2026 Sardegna IT
