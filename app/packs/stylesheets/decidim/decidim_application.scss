@@ -1452,3 +1452,40 @@ body.mobile-menu-open {
 }
 
 // FINE QUESTIONARI
+
+// COMPONENTE PROPOSTE
+
+/* Contenimento metadati/ambiti lunghi solo nella vista griglia delle proposte */
+.proposals-grid-view {
+  > .card__grid {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .card__grid-text {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .card__grid-metadata {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+
+    > div {
+      min-width: 0;
+      max-width: 100%;
+      display: block; 
+	  overflow: hidden; 
+	  text-overflow: ellipsis; 
+	  white-space: nowrap;
+
+      svg {
+        flex-shrink: 0;
+      }
+    }
+  }
+}
+
+// FINE COMPONENTE PROPOSTE

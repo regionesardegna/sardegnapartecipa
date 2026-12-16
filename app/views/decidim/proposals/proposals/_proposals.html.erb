@@ -40,7 +40,7 @@
   </div>
 
   <% if view_mode == "grid" %>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="proposals-grid-view grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <% @proposals.each do |proposal| %>
         <%= cell("decidim/proposals/proposal_g", proposal) %>
       <% end %>
